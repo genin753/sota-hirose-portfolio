@@ -9,3 +9,6 @@ dist/
 .sites-source/
 sota-hirose-portfolio/
 .claude/
+
+.vercel
+.env*

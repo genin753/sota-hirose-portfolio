@@ -1,0 +1,14 @@
+# Local-only folders (never upload)
+/.design-review
+/.sites-source
+/sota-hirose-portfolio
+/.claude
+*.tar.gz
+
+# Build output and dependencies are recreated on Vercel
+/dist
+/.astro
+/node_modules
+
+# Local secrets
+.env*

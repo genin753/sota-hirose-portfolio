@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 
 const dist = path.resolve('dist');
-const origin = 'https://sota-hirose-portfolio.manafy753.chatgpt.site';
+const origin = 'https://sota-hirose-portfolio.vercel.app';
 async function filesIn(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   return (await Promise.all(entries.map(entry => entry.isDirectory() ? filesIn(path.join(dir, entry.name)) : path.join(dir, entry.name)))).flat();
