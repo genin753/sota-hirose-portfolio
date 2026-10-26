@@ -1,0 +1,100 @@
+---
+import { ArrowUpRight, ArrowUp, Menu } from '@lucide/astro';
+import '../styles/global.css';
+import PersonalMark from '../components/PersonalMark.astro';
+
+interface Props {
+  lang?: 'en' | 'ja';
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  isHome?: boolean;
+}
+const { lang = 'ja', noindex = false, isHome = false } = Astro.props;
+const ja = lang === 'ja';
+const title = Astro.props.title ?? (ja ? '廣瀬颯太 — ポートフォリオ' : 'Sota Hirose — Portfolio');
+const description = Astro.props.description ?? (ja ? '神戸大学システム情報学部の廣瀬颯太。AI・データ分析・人を中心に考えるUIに関心を持つ学部生のポートフォリオです。' : 'Sota Hirose is an undergraduate at Kobe University exploring AI, data analysis, and human-centered interfaces.');
+const home = ja ? '/' : '/en/';
+const nav = [
+  { label: 'HOME', href: home, name: ja ? 'ホーム' : 'Home' },
+  { label: 'ABOUT', href: `${home}#about`, name: ja ? '私について' : 'About' },
+  { label: 'WORK', href: `${home}#projects`, name: ja ? '作品' : 'Work' },
+  { label: 'CONTACT', href: `${home}#contact`, name: ja ? '連絡先' : 'Contact' },
+];
+const jaPath = noindex ? '/' : Astro.url.pathname.replace(/^\/(?:en|ja)(?=\/|$)/, '') || '/';
+const enPath = `/en${jaPath}`;
+const otherHref = ja ? enPath : jaPath;
+const canonical = new URL(ja ? jaPath : enPath, Astro.site);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f6" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <>
+      <link rel="canonical" href={canonical} />
+      <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)} />
+      <link rel="alternate" hreflang="ja" href={new URL(jaPath, Astro.site)} />
+      <link rel="alternate" hreflang="x-default" href={new URL(jaPath, Astro.site)} />
+    </>}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={new URL('/images/discussion-ai.webp', Astro.site)} />
+    <meta property="og:locale" content={ja ? 'ja_JP' : 'en_US'} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body id="top" class:list={{ 'home-page': isHome, 'interior-page': !isHome }}>
+    <a class="skip-link" href="#main">{ja ? '本文へ移動' : 'Skip to content'}</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={home} aria-label={ja ? '廣瀬颯太 ホーム' : 'Sota Hirose home'}>
+          <PersonalMark class="brand-mark" />
+          <span class="brand-label">Sota Hirose</span>
+        </a>
+        <nav class="desktop-nav" aria-label={ja ? 'メインナビゲーション' : 'Main navigation'}>
+          {nav.map(item => <a href={item.href} aria-label={item.name}>{item.label}</a>)}
+        </nav>
+        <div class="header-tools">
+          <a class="language-switch" href={otherHref} lang={ja ? 'en' : 'ja'} hreflang={ja ? 'en' : 'ja'} aria-label={ja ? 'View in English' : '日本語に切り替える'}>
+            <span class:list={{ 'current-language': ja }}>日本語</span><span class="language-divider" aria-hidden="true">/</span><span class:list={{ 'current-language': !ja }}>English</span>
+          </a>
+          <details class="mobile-menu">
+            <summary aria-label={ja ? 'メニューを開閉' : 'Toggle navigation'}><Menu size={24} aria-hidden="true" /></summary>
+            <nav aria-label={ja ? 'モバイルナビゲーション' : 'Mobile navigation'}>
+              {nav.map(item => <a href={item.href} aria-label={item.name}>{item.label}<ArrowUpRight size={20} aria-hidden="true" /></a>)}
+              <a href={`${home}#experience`}>{ja ? '活動' : 'EXPERIENCE'}<ArrowUpRight size={20} aria-hidden="true" /></a>
+              <a href={`${home}cv/`}>{ja ? '経歴' : 'CURRICULUM VITAE'}<ArrowUpRight size={20} aria-hidden="true" /></a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© {new Date().getFullYear()} Sota Hirose</p>
+        <p class="footer-note">{ja ? '神戸大学 システム情報学部' : 'Faculty of System Informatics, Kobe University'}</p>
+        <a href="#top">{ja ? 'ページの先頭へ' : 'Back to top'}<ArrowUp size={18} aria-hidden="true" /></a>
+      </div>
+    </footer>
+    <script>
+      document.querySelectorAll<HTMLDetailsElement>('.mobile-menu').forEach(menu => {
+        menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.open = false; }));
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && menu.open) {
+            menu.open = false;
+            menu.querySelector('summary')?.focus();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

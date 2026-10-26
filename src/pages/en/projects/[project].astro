@@ -1,0 +1,7 @@
+---
+import CaseStudy from '../../../components/CaseStudy.astro';
+import { projectSlugs } from '../../../data/projects';
+export function getStaticPaths() { return projectSlugs.map(project => ({ params: { project } })); }
+const { project } = Astro.params;
+---
+<CaseStudy lang="en" slug={project} />

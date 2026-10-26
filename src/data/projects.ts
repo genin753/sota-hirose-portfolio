@@ -1,0 +1,368 @@
+export type Language = 'en' | 'ja';
+export const projectSlugs = ['learning-deck', 'discussion-ai', 'allergy-ux', 'portfolio'] as const;
+export type ProjectSlug = typeof projectSlugs[number];
+export const projectWebsites: Record<ProjectSlug, string | null> = {
+  'learning-deck': 'https://learning-deck-4298692b.web.app/',
+  'discussion-ai': null,
+  'allergy-ux': 'https://t-box.f5.si/',
+  'portfolio': null,
+};
+
+export const projectScreenshots: Record<ProjectSlug, { src: string; width: number; height: number; host?: string }> = {
+  'learning-deck': { src: '/images/learning-deck.png', width: 1438, height: 788, host: 'learning-deck-4298692b.web.app' },
+  'discussion-ai': { src: '/images/discussion-ai.webp', width: 1800, height: 997 },
+  'allergy-ux': { src: '/images/t-box-desktop.webp', width: 1348, height: 926, host: 't-box.f5.si' },
+  'portfolio': { src: '/images/portfolio-desktop.webp', width: 1440, height: 900, host: 'Sota Hirose — Portfolio' },
+
+};
+
+export const projects = {
+  'learning-deck': {
+    en: {
+      title: 'Learning Deck — flashcards for everyday learning',
+      category: 'Web app / Personal project',
+      intro: 'A Flutter web app that brings flashcard decks, daily review scheduled by the FSRS algorithm, practice tests, and learning progress into one place.',
+      role: 'App development, UI design & review algorithm',
+      context: 'Personal learning-app project',
+      tools: 'Flutter, Dart, Firebase Hosting, FSRS',
+      deliverable: 'Published web application',
+      imageAlt: 'Learning Deck in dark mode, with deck creation, review guidance, and navigation to decks, tests, analytics, and settings.',
+      caption: 'Learning Deck in dark mode. The interface is in Japanese.',
+      problemTitle: 'Starting from a frustration with flashcard apps',
+      problem: 'The idea came from a casual conversation with a friend while we were studying for school exams. My friend said that popular flashcard apps were hard to use because they were full of ads and their interfaces were not very friendly, and I strongly agreed. That led me to build a flashcard app of my own, one that lets people focus on daily review without distractions.',
+      contributionTitle: 'What I built',
+      contributionLead: '',
+      contributions: [
+        { title: 'A web app with Flutter', text: 'I used Flutter and Dart to build screens for decks, review, tests, and learning progress, and published the app with Firebase Hosting so it can be opened directly in a browser.' },
+        { title: 'Interface design', text: 'Taking Material Design 3 as a reference, I built a layout in which a side navigation leads to Home, Decks, Tests, Analytics, and Settings. The home screen shows today’s review and a quick-start guide, so users always know what to do next.' },
+        { title: 'The review algorithm', text: 'I implemented the FSRS algorithm, which automatically schedules each card’s next review based on how well it has been remembered. The details are described under Design decisions.' },
+      ],
+      solutionTitle: 'Review built on the forgetting curve, and a design that stays out of the way',
+      approaches: [
+        {
+          title: 'An FSRS algorithm grounded in cognitive psychology',
+          paragraphs: [
+            'Have you heard of the Ebbinghaus forgetting curve? Proposed by the German psychologist Hermann Ebbinghaus, it describes how memories fade over time, most quickly right after we learn something. This theory was my starting point.',
+            'To put it to work, I implemented FSRS (Free Spaced Repetition Scheduler), an algorithm that has also been adopted by Anki, a flashcard app used around the world. Using the result of each review, FSRS estimates how stable each card is in memory and how difficult it is, predicts when the probability of recalling it will fall to a set level, and schedules the next review for that moment.',
+            'Difficult cards come back sooner, while well-learned cards are spaced further apart. Users can cut down on unnecessary reviews while still retaining what they learn, giving them a more powerful way to review than a typical flashcard app offers.',
+          ],
+        },
+        {
+          title: 'A design inspired by Material Design 3',
+          paragraphs: [
+            'I liked the design of the Pixel 8a I was using at the time, so I drew heavily on Material Design 3, Google’s design system. With rounded cards and icon-labeled navigation, I kept the interface simple so that first-time users can quickly understand what each feature does.',
+          ],
+        },
+      ],
+      learningTitle: 'Designing around a repeatable activity',
+      learning: 'While learning how to compose screens in Flutter, I worked on an experience people return to every day. Starting from a frustration shared in a conversation with a friend, the project connected interface design, the implementation of a review algorithm, and the publication of a working app.',
+      outcome: 'Learning Deck combines a simple, ad-free interface with FSRS-based review scheduling, practice tests, and progress indicators, and is available as a web application.',
+      teamCaption: '',
+    },
+    ja: {
+      title: 'Learning Deck — 毎日の学びを支える単語帳アプリ',
+      category: 'Webアプリ / 自主制作',
+      intro: 'デッキの作成から、FSRSアルゴリズムによる毎日の復習、確認テスト、学習状況の確認までを一つにまとめた、Flutter製の学習Webアプリ。',
+      role: 'アプリ制作・UI設計・復習アルゴリズムの実装',
+      context: '学習アプリの自主制作',
+      tools: 'Flutter, Dart, Firebase Hosting, FSRS',
+      deliverable: '公開中のWebアプリケーション',
+      imageAlt: 'Learning Deckのダークモードのホーム画面。デッキ作成と復習の案内、デッキ・テスト・分析・設定のメニューが表示されている。',
+      caption: 'Learning Deckのホーム画面。ダークモードでの表示。',
+      problemTitle: '「広告だらけで使いにくい」という声から',
+      problem: '制作を始めたきっかけは、定期テスト対策の勉強をしていた頃の、友人との何気ない会話でした。「主流の単語帳アプリは広告だらけな上に、UIも親切じゃないから使いにくい」。そう話す友人に、私も強く共感しました。そこで、広告に邪魔されず、毎日の復習に集中できる単語帳アプリを自分の手でつくることにしました。',
+      contributionTitle: '制作で取り組んだこと',
+      contributionLead: '',
+      contributions: [
+        { title: 'FlutterによるWebアプリ制作', text: 'FlutterとDartを用いて、デッキ、復習、テスト、学習状況を扱う画面を制作しました。Firebase Hostingで公開し、ブラウザからすぐに使えるようにしています。' },
+        { title: 'UI作成', text: 'Material Design 3を参考に、左側のナビゲーションからホーム・デッキ・テスト・分析・設定へ移動できる画面構成にしました。ホームには「今日の復習」やクイックスタートを置き、次に何をすればよいかが迷わず分かるようにしています。' },
+        { title: '復習アルゴリズムの実装', text: '記憶の定着度に合わせて次の復習日を自動で決める「FSRS」アルゴリズムを実装しました。詳しい仕組みは「工夫したこと」で紹介します。' },
+      ],
+      solutionTitle: '忘却曲線に基づく復習と、迷わないデザイン',
+      approaches: [
+        {
+          title: '認知心理学に基づいたFSRSアルゴリズムの実装',
+          paragraphs: [
+            '「エビングハウスの忘却曲線」というものをご存じでしょうか。ドイツの心理学者ヘルマン・エビングハウスが発表した記憶残存率に関する理論で、人は覚えた直後ほど急速に忘れていくことを示しています。今回私が目を付けたのは、この理論です。',
+            'この理論を復習に生かすため、FSRS（Free Spaced Repetition Scheduler）と呼ばれるアルゴリズムを実装しました。FSRSは、世界中で使われている暗記アプリ「Anki」にも採用されているアルゴリズムです。復習のたびの回答結果から、カードごとに「記憶の安定度」と「難しさ」を推定し、思い出せる確率が一定の水準まで下がるタイミングを予測して、次の復習日を自動で算出します。',
+            '覚えにくいカードは早めに、すでに定着したカードは間隔を空けて出題されるため、無駄な復習を減らしながら効率よく記憶を定着させることができます。これによって、一般的な単語帳アプリから頭一つ抜けた強力な復習法を、ユーザーが手軽に利用できるようにしました。',
+          ],
+        },
+        {
+          title: 'Material Design 3を参考にしたデザイン',
+          paragraphs: [
+            '当時使っていたスマートフォン「Pixel 8a」のデザインが好きだったこともあり、Googleが提供するデザインシステム「Material Design 3」を大いに参考にしました。角の丸いカードやアイコン付きのナビゲーションを用いて、比較的シンプルなUIに仕上げることで、初めて使う人でも機能を容易に把握できるよう意識しました。',
+          ],
+        },
+      ],
+      learningTitle: '繰り返し使う場面を考えてつくる',
+      learning: 'Flutterでの画面構成を学びながら、日々の学習で繰り返し使う体験を考える制作に取り組みました。友人との会話から生まれた不満を出発点に、UIの設計、復習アルゴリズムの実装、そして動作するアプリの公開までを一つにつなげる経験になりました。',
+      outcome: '広告のないシンプルなUIに、FSRSによる復習スケジュール、確認テスト、学習状況の表示をまとめ、ブラウザで利用できる学習アプリとして公開しています。',
+      teamCaption: '',
+    },
+  },
+  'discussion-ai': {
+    en: {
+      title: 'Mind Canvas — an AI note-taking tool for discussions',
+      category: 'Team development / Microsoft student hackathon',
+      intro: 'A discussion-support AI prototype that organizes contributions as a mind map, showing how opinions connect and how close a group is to agreement.',
+      role: 'Frontend development & final presentation',
+      context: 'Microsoft AI Co-Innovation Lab hackathon',
+      tools: 'React, Microsoft Azure APIs',
+      deliverable: 'Team-built working prototype',
+      imageAlt: 'The team prototype: contribution controls on the left, a graph of opinions in the center, and agreement summaries on the right.',
+      caption: 'Actual prototype screen. The interface is in Japanese.',
+      problemTitle: 'Making meetings shorter',
+      problem: 'The theme of the hackathon was “How can we contribute to society using AI?” As a team, we discussed how to achieve that goal and chose a social problem to tackle: the time it takes to decide on school events and to hold meetings in organizations. That led all of us to commit to building this tool.',
+      contributionTitle: 'Where I contributed',
+      contributionLead: '',
+      contributions: [
+        { title: 'Frontend implementation', text: 'I developed the frontend in React and worked on the team’s prototype, which used Microsoft Azure APIs.' },
+        { title: 'Working with the design team', text: 'Frontend development included implementing the UI. Our team had two designers and I was the only frontend developer, so I needed to turn the design team’s ideas into working screens quickly.' },
+        { title: 'Final presentation and demo', text: 'At the end of the hackathon, I delivered the presentation and demo of what our team had built.' },
+      ],
+      solutionTitle: 'Visualizing opinions as a mind map',
+      approaches: [
+        {
+          title: 'A mind map that shows connections',
+          paragraphs: [
+            'Conventional minutes list what was said in chronological order, which makes it hard to see later who said what, from which position, and how ideas relate to one another. In Mind Canvas, each contribution becomes an opinion node on the central canvas, color-coded by speaker and linked as a mind map. The whole discussion, along with differences in stance such as full support, conditional support, or concern about risks, can be understood at a glance.',
+          ],
+        },
+        {
+          title: 'A three-column layout that flows from left to right',
+          paragraphs: [
+            'Users add participants and opinions in the Controls panel on the left, connect them on the central canvas, and receive feedback from the AI in the Results panel on the right. Because the steps flow naturally from left to right, first-time users can get started without confusion.',
+          ],
+        },
+        {
+          title: 'AI feedback that suggests the next step',
+          paragraphs: [
+            'With a single button, the AI summarizes the meeting based on the map and shows how closely participants’ opinions align, as an alignment score with reasons. It also suggests ways to move toward agreement, helping the group avoid going in circles and reach the points that need deciding sooner.',
+          ],
+        },
+      ],
+      learningTitle: 'Building something together with people I had just met',
+      learning: 'Working with people I had just met and developing something together as one team helped me grow not only in my technical skills as an engineer, but also in collaboration: listening carefully to others and communicating with them throughout development.',
+      outcome: 'Our team completed a working prototype and demonstrated it in the final presentation. I gained experience building a React frontend with Azure APIs, working closely with designers, and presenting a technical idea.',
+      teamCaption: 'The team at the Microsoft hackathon.',
+    },
+    ja: {
+      title: 'Mind Canvas — 議論を支援するAI議事録ツール',
+      category: 'チーム開発 / Microsoftの学生向けハッカソン',
+      intro: '発言をマインドマップとして整理し、意見同士のつながりと合意の度合いを見える形にする、議論支援AIのプロトタイプ。',
+      role: 'フロントエンド開発・最終発表',
+      context: 'Microsoft AI Co-Innovation Lab ハッカソン',
+      tools: 'React, Microsoft Azure APIs',
+      deliverable: 'チーム制作の動作プロトタイプ',
+      imageAlt: '制作したプロトタイプ。左に入力操作、中央に意見の関係を表すグラフ、右に賛成度などのまとめを表示している。',
+      caption: '実際のプロトタイプ画面。',
+      problemTitle: '会議の時間を、もっと短く',
+      problem: 'ハッカソンで出された課題は「AIを用いてどう社会に貢献するか」でした。チームでその目的を達成するための方法を話し合い、「学校での行事の決め事や、組織における会議の時間を短縮すること」を取り組むべき社会課題として設定しました。その結果、この作品をつくる決心を全員で固めました。',
+      contributionTitle: '自分が担当したこと',
+      contributionLead: '',
+      contributions: [
+        { title: 'フロントエンドの実装', text: 'Reactによるフロントエンドの開発を担当し、Microsoft AzureのAPIを利用したチームのプロトタイプ制作に取り組みました。' },
+        { title: 'デザインチームとの協力', text: 'フロントエンド開発にはUIの実装も含まれます。チームはデザイン担当が2人、フロントエンド担当が私1人という構成だったため、デザインチームが考えた画面をすぐに形にする手際の良さが求められました。' },
+        { title: '最終発表とデモ', text: 'ハッカソンの最後に、チームで制作したもののプレゼンテーションとデモを担当しました。' },
+      ],
+      solutionTitle: 'マインドマップによる意見の可視化',
+      approaches: [
+        {
+          title: '発言を「つながり」で見せるマインドマップ',
+          paragraphs: [
+            '一般的な議事録は発言を時系列で並べるため、誰がどの立場で何を言ったのか、意見同士がどう関係しているのかを後から追うのは大変です。そこでMind Canvasでは、発言を一つひとつの「意見ノード」として画面中央のキャンバスに配置し、発言者ごとに色分けして線でつなぐマインドマップ形式にしました。議論の全体像と、「全面的な賛成」「条件付き賛成」「リスクを懸念」といった立場の違いを、ひと目で見渡せます。',
+          ],
+        },
+        {
+          title: '左から右へ流れる3列の画面構成',
+          paragraphs: [
+            '画面は、左の「コントロール」で参加者や意見を追加し、中央のキャンバスで意見をつなぎ、右の「結果と設定」でAIからのフィードバックを受け取る3列構成にしました。操作の順番が左から右へ自然に流れるため、初めて触る人でも迷わず使い始められるよう意識しています。',
+          ],
+        },
+        {
+          title: 'AIが議論を振り返り、次の一手を提案',
+          paragraphs: [
+            '「会議フィードバックを取得」を押すと、AIがマップをもとに会議のサマリーを作成し、参加者の意見がどれだけそろっているかを「整合性（Alignment）」のスコアと理由で示します。合意に近づくための改善提案も表示されるため、議論が堂々巡りするのを防ぎ、決めるべき論点に早くたどり着けるようにしました。',
+          ],
+        },
+      ],
+      learningTitle: '初対面のチームで、一つのものをつくる',
+      learning: '初対面の人と協力し、チーム一丸となって開発する。この経験は、エンジニアとしての技術だけでなく、周りの人の意見をしっかり聞き、コミュニケーションをとりながら開発を進める協調性も成長させてくれました。',
+      outcome: 'チームで動作するプロトタイプを完成させ、最終発表でデモを行いました。ReactとAzure APIを使った実装、デザインチームとの連携、技術的なアイデアを伝える発表を経験しました。',
+      teamCaption: 'Microsoftのハッカソンでのチーム写真。',
+    },
+  },
+  'allergy-ux': {
+    en: {
+      title: 'Designing for people with allergies',
+      category: 'UI/UX / University coursework',
+      intro: 'A team web project for a university cafeteria menu that lets people with allergies hide dishes containing the allergens they select.',
+      role: 'Team lead, development & presentation',
+      context: 'University UI/UX coursework',
+      tools: 'HTML, CSS, JavaScript, UI/UX design',
+      deliverable: 'Website & faculty presentation',
+      imageAlt: 'The T BOX cafeteria menu website, with a yellow background, allergen-selection checkboxes, and photos of menu items.',
+      caption: 'Actual public website, captured on 15 October 2026. The interface is in Japanese.',
+      problemTitle: 'A cafeteria for everyone',
+      problem: 'In a university course, our team of five worked on designing and proposing the UI/UX of a website. We chose the university cafeteria, which many students use every day, as our subject. Under the theme “a cafeteria for everyone,” we aimed to create a site where anyone could choose a meal with confidence.',
+      contributionTitle: 'Where I contributed',
+      contributionLead: '',
+      contributions: [
+        { title: 'Leading a team of five', text: 'As team leader, I brought each member’s work together into a single proposal.' },
+        { title: 'Overall development', text: 'We had just started university, and none of my teammates had development experience. Since I had experience building with HTML, CSS, and JavaScript, I took on the development of the site as a whole.' },
+        { title: 'Presenting the proposal', text: 'In the presentation to faculty, I worked to clearly connect the problems we had identified with our UI/UX proposal.' },
+      ],
+      solutionTitle: 'From one person’s challenge to a design for everyone',
+      approaches: [
+        {
+          title: 'A problem drawn from someone close to me',
+          paragraphs: [
+            'I had a classmate who struggled with allergies. People with allergies need to check whether a dish contains ingredients they cannot eat every time they choose a meal. I wanted to create a universal design that takes people like them into account, so I set this as our problem.',
+          ],
+        },
+        {
+          title: 'Allergen selection that hides what you can’t eat',
+          paragraphs: [
+            'Users choose from 14 allergens, such as wheat, egg, milk, and buckwheat, using checkboxes. When they press Apply, dishes containing those allergens are hidden from the menu. Instead of searching for dishes to avoid, users see only what they can eat, which reduces the need to check each item and helps them choose with confidence.',
+          ],
+        },
+      ],
+      learningTitle: 'What it takes to lead a team',
+      learning: 'I was the only member of our five-person team with development experience, so dividing the work among the other four was a challenge. Beyond assigning tasks, I had to manage our progress, and since no one wanted to give the presentation, I ended up taking that on as well. Even so, completing the proposal as a team taught me that a leader needs not only to move the work forward, but also to delegate roles and keep the whole project in view.',
+      outcome: 'We built a cafeteria website that hides menu items containing selected allergens and presented it to faculty. As team leader, I took part in development, progress management, and the presentation.',
+      teamCaption: '',
+    },
+    ja: {
+      title: 'アレルギーのある人のためのUI/UX',
+      category: 'UI/UX / 大学の授業',
+      intro: '選んだアレルゲンを含む料理を大学食堂のメニューから非表示にできる、アレルギーのある人に配慮したチームでのWeb制作。',
+      role: 'チームリーダー・開発全般・発表',
+      context: '大学のUI/UXに関する授業',
+      tools: 'HTML, CSS, JavaScript, UI/UX設計',
+      deliverable: 'Webサイトの制作・教員への発表',
+      imageAlt: 'T BOXカフェテリアの公開サイト。黄色い背景にアレルゲン選択のチェックボックスと食堂メニューの写真が並んでいる。',
+      caption: '公開サイトの実画面。2026年10月15日撮影。',
+      problemTitle: '「学食をすべての人に」',
+      problem: '大学の授業で、5人のチームでWebサイトのUI/UXを考えて提案する課題に取り組みました。題材に選んだのは、毎日多くの学生が利用する大学の食堂です。「学食をすべての人に」をテーマに、誰もが安心してメニューを選べるサイトを目指しました。',
+      contributionTitle: '自分が担当したこと',
+      contributionLead: '',
+      contributions: [
+        { title: '5人チームのリーダー', text: 'チームリーダーとして、メンバーの取り組みを一つの提案にまとめる役割を担いました。' },
+        { title: '開発全般', text: '入学したばかりの同級生は全員が開発未経験だったため、HTML・CSS・JavaScriptでの開発経験がある私が、サイトの開発全般に取り組みました。' },
+        { title: '提案を伝える発表', text: '捉えた課題とUI/UXの提案がつながるように、教員への発表に取り組みました。' },
+      ],
+      solutionTitle: '一人の困りごとから、みんなが使えるデザインへ',
+      approaches: [
+        {
+          title: '課題設定：身近な人の困りごとから',
+          paragraphs: [
+            '実際に私の周りには、アレルギーに苦しむ同級生がいました。アレルギーのある人は、食堂でメニューを選ぶたびに、食べられない食材が含まれていないかを確かめる必要があります。そんな人々に配慮できるユニバーサルデザインをつくりたいと考え、今回の課題を設定しました。',
+          ],
+        },
+        {
+          title: '食べられないメニューを「隠す」アレルゲン選択',
+          paragraphs: [
+            'サイトでは、小麦・卵・乳・そばなど14品目のアレルゲンをチェックボックスで選び、「適用」を押すと、それらを含むメニューが一覧から非表示になります。食べられない料理を探して避けるのではなく、食べられる料理だけが並ぶようにすることで、一つひとつ確認する手間を減らし、安心してメニューを選べるようにしました。',
+          ],
+        },
+      ],
+      learningTitle: 'チームリーダーの大変さ',
+      learning: '5人のチームで開発経験があるのは私だけだったため、残り4人への仕事の割り振りに苦労しました。割り振りだけでなく進み具合の管理も必要で、さらに発表を誰もやりたがらず、最終的に私が担当することになるなど、さまざまな苦難がありました。それでも最後までチームで一つの提案を形にしたことで、リーダーには自分で手を動かすだけでなく、役割を任せ、全体の進み具合を見渡す力が求められることを学びました。',
+      outcome: '選んだアレルゲンを含むメニューを非表示にできる食堂のWebサイトを制作し、教員に向けて発表しました。チームリーダーとして、開発・進行管理・発表までを経験しました。',
+      teamCaption: '',
+    },
+  },
+  'portfolio': {
+    en: {
+      title: 'Sota Hirose — Portfolio',
+      category: 'Website / Personal project',
+      intro: 'A bilingual portfolio presenting my background, projects, and activities in Japanese and English.',
+      role: 'Design & frontend development',
+      context: 'Personal portfolio website',
+      tools: 'Astro, TypeScript, CSS',
+      deliverable: 'Published bilingual website',
+      imageAlt: 'The Japanese homepage of Sota Hirose’s portfolio, with the SH monogram, an off-white background, and muted green typography.',
+      caption: 'The Japanese homepage of this portfolio website.',
+      problemTitle: 'A single place for my work',
+      problem: 'I wanted a single place where people could see all of the projects I have made so far. I was also interested in web development with Astro, so I built this portfolio as a way to put it into practice.',
+      contributionTitle: 'What I worked on',
+      contributionLead: 'As this is a personal project, I handled everything from design to implementation and publishing. My main areas of focus were the following.',
+      contributions: [
+        { title: 'Page structure with Astro', text: 'Astro components provide a shared layout for the homepage, project pages, and CV, with TypeScript used for project data and language handling.' },
+        { title: 'Typography and spacing', text: 'Type size, line spacing, dividing lines, and a muted green palette organize the content and establish a consistent visual style.' },
+        { title: 'Responsive layout and accessible controls', text: 'The CSS adapts the layout to different screen widths. Visible keyboard focus, a skip link, and readable text contrast support navigation and reading.' },
+      ],
+      solutionTitle: 'Balancing a modern design with an interface anyone can use',
+      approaches: [
+        {
+          title: 'Letting the work take center stage',
+          paragraphs: [
+            'I limited the palette to off-white, charcoal, and muted green, and used generous spacing so that project images and text take center stage. The homepage features a large, original SH monogram alongside my name set vertically in Japanese, giving the site a distinct personal impression.',
+          ],
+        },
+        {
+          title: 'Previews that show what each project is',
+          paragraphs: [
+            'Project screenshots are framed like a browser window, so visitors can tell at a glance that each one is a website or web app. The project list shows large images, making it easy to move on to the details of any project.',
+          ],
+        },
+        {
+          title: 'Usability grounded in the Digital Agency Design System',
+          paragraphs: [
+            'To make the site easy for everyone to use, not just attractive, I referred to the Digital Agency Design System (DADS) published by the Japanese government. It informs the 8px spacing system, underlined links, comfortably sized buttons, and clear yellow-and-black focus indicators. Switching between Japanese and English in the header also keeps visitors on the same page.',
+          ],
+        },
+      ],
+      learningTitle: 'Presenting the work is part of the work',
+      learning: 'Using Astro, which I had been curious about, taught me to manage components and data separately. Project pages are generated from a shared template, so adding a project’s data produces both its Japanese and English pages. Reflecting on my past projects and putting them into words also helped me clarify what I had thought about and learned in each one.',
+      outcome: 'The published portfolio brings together my introduction, project details, activities, CV, and contact information in Japanese and English.',
+      teamCaption: '',
+    },
+    ja: {
+      title: 'Sota Hirose — Portfolio',
+      category: 'Webサイト / 自主制作',
+      intro: '自己紹介や制作物、学外での活動を、日本語・英語で伝えるためのポートフォリオサイト。',
+      role: 'デザイン・フロントエンド開発',
+      context: '個人のポートフォリオサイト',
+      tools: 'Astro, TypeScript, CSS',
+      deliverable: '公開中の日英対応Webサイト',
+      imageAlt: 'SHのモノグラムと、白に近い背景に落ち着いたグリーンの文字を配置した、廣瀬颯太のポートフォリオの日本語ホーム画面。',
+      caption: 'このポートフォリオサイトの日本語ホーム画面。',
+      problemTitle: '作品を一覧できる場所をつくる',
+      problem: 'これまでに制作してきた作品を、一つの場所でまとめて見られるようにしたいと考えたのが始まりです。ちょうどAstroを使ったWeb開発に興味を持っていたこともあり、実践の場としてこのポートフォリオサイトを制作しました。',
+      contributionTitle: '個人開発で取り組んだこと',
+      contributionLead: '個人開発のため、デザインから実装・公開までをすべて自分で担当しました。開発の中で主に取り組んだのは、次の3つです。',
+      contributions: [
+        { title: 'Astroによるページ構成', text: 'Astroのコンポーネントでホーム、作品詳細、経歴の共通レイアウトを構成し、作品データと言語の扱いにTypeScriptを使用しています。' },
+        { title: '文字組みと余白の設計', text: '文字の大きさや行間、区切り線、落ち着いたグリーンの配色で、情報のまとまりとサイト全体の統一感を整えています。' },
+        { title: '画面幅と操作への配慮', text: 'CSSで画面幅に合わせて配置を調整しています。キーボード操作時のフォーカス表示、本文へのスキップリンク、読みやすい文字のコントラストにも配慮しています。' },
+      ],
+      solutionTitle: 'モダンなデザインと、誰もが使いやすいUIの両立',
+      approaches: [
+        {
+          title: '余白と配色で、作品を主役にする',
+          paragraphs: [
+            '白に近い背景、チャコール、落ち着いたグリーンの3色を中心に配色を絞り、余白を広く取ることで、作品の画像や文章が主役になるデザインにしました。トップページにはオリジナルのSHのロゴマークを大きく配置し、縦書きの名前と組み合わせて、個人のサイトとして印象に残る構成にしています。',
+          ],
+        },
+        {
+          title: '作品がひと目で伝わるプレビュー',
+          paragraphs: [
+            '作品のスクリーンショットはブラウザの画面を模した枠で囲み、WebサイトやWebアプリの作品であることがひと目で伝わるようにしました。作品一覧では画像を大きく並べ、気になった作品の詳細ページへすぐに進めるようにしています。',
+          ],
+        },
+        {
+          title: 'デジタル庁のデザインシステムを土台にした使いやすさ',
+          paragraphs: [
+            '見た目の美しさだけでなく、誰にとっても使いやすいサイトにするため、デジタル庁のデザインシステム（DADS）を参考にしました。8pxを基準にした余白、下線付きのリンク、押しやすい大きさのボタン、黄色と黒のはっきりしたフォーカス表示などを取り入れています。また、ヘッダーで日本語と英語を切り替えても、見ているページのまま言語だけが変わるようにしています。',
+          ],
+        },
+      ],
+      learningTitle: '作品を「伝える」ところまでが制作',
+      learning: '興味を持っていたAstroを実際に使うことで、コンポーネントとデータを分けて管理する考え方を学びました。作品の詳細ページは共通のテンプレートから生成しているため、作品データを書き足すだけで日本語・英語の両方のページができあがります。また、これまでの作品を振り返って文章にまとめる中で、それぞれの制作で自分が何を考え、何を学んだのかを改めて整理することができました。',
+      outcome: '自己紹介、作品詳細、学外活動、経歴、連絡先を、日本語と英語で閲覧できるポートフォリオとして公開しています。',
+      teamCaption: '',
+    },
+  },
+};

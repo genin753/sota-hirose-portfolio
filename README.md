@@ -1,0 +1,79 @@
+# Sota Hirose — Portfolio
+
+A Japanese/English portfolio for Sota Hirose, a second-year undergraduate in Kobe University’s Faculty of System Informatics. Japanese is the default, with a manual English switch. Built as a static Astro site with Lucide icons.
+
+## Run
+
+Requires Node 22.12+ and npm 9.6+.
+
+```sh
+npm install
+npm run dev
+npm run build
+npm run verify
+```
+
+`dist/` contains the deployable static site. No API keys, database, accounts, or backend are required.
+
+`tsconfig.json` extends Astro's strict preset so editors can resolve Astro types and package imports correctly.
+
+## Pages
+
+- `/` (Japanese) and `/en/` (English): portfolio home
+- `/projects/learning-deck/` and `/en/projects/learning-deck/`: Learning Deck case study
+- `/projects/discussion-ai/` and `/en/projects/discussion-ai/`: AI prototype case study
+- `/projects/allergy-ux/` and `/en/projects/allergy-ux/`: UI/UX case study
+- `/projects/portfolio/` and `/en/projects/portfolio/`: this portfolio’s design and implementation
+- `/cv/` and `/en/cv/`: printable CV
+
+The site opens in Japanese at `/`. The header displays 日本語 / English; visitors can select English to switch manually, then return with the same switch. It preserves the current page, and internal navigation stays in the selected language. Existing `/ja/` URLs continue to display Japanese, with canonical links pointing to the corresponding default routes.
+
+The email opens the visitor’s email app; its copy button reports success or failure. Contact includes an outlined LinkedIn button beside the CV link on desktop; on mobile, a compact LinkedIn icon sits to the right of the “LET’S CONNECT.” heading. Only one of the links is visible and focusable at each screen size. Both open the user-provided profile, https://www.linkedin.com/in/sotahirose/, in a new tab, with a localized accessible label and `noopener noreferrer`. The CV’s print button opens the browser’s print dialog, where visitors can choose PDF output.
+
+## Content provenance
+
+Content was adapted from the user’s revised resume, resume PDF, scholarship presentation, and direct clarifications in the conversation (October 2026). Original documents were not uploaded to the site. Full address, phone number, student number, and reference contact details are excluded.
+
+The English home page was translated from the user's latest Japanese home page copy. These edits supplied the Mind Canvas project name, study abroad at the University of Queensland in Brisbane, reflection on auditing classes at NUS, and squash administration/publicity duties, tournaments, and weekly practice with students from other universities. The scholarship introduction and its program link are available in both languages.
+
+The profile portrait in the About section was supplied by the user for this purpose. `public/images/profile-photo.png` preserves the uploaded photo without alteration and appears in both language versions. CSS displays it in a circular crop.
+
+The user supplied a campus photo featuring the #NUS sign and stated that they attended classes on financial engineering and artificial intelligence at the National University of Singapore. This experience is included in both language versions of the activities section and CV. No date, credit, qualification, formal enrollment, or exchange-program status is inferred. `public/images/nus-campus.webp` is an optimized copy of the supplied photo; the original upload is unchanged.
+
+- Mind Canvas (discussion-support AI): a team hackathon prototype. Sota’s contribution is frontend development, implementing the two-person design team’s screens, and the final presentation/demo (per the user’s October 2026 notes). The case study’s design decisions describe the mind-map canvas, three-column layout, and AI summary/alignment feedback visible in the supplied screenshot.
+- Learning Deck: the user supplied https://learning-deck-4298692b.web.app/ and a screenshot of the home screen, and identified Flutter as the development framework. Its public UI was inspected on 17 October 2026: deck/card creation, review, multiple-choice and typed-answer tests, learning indicators, analytics navigation, and a notice that learning data is stored on the current device. The portfolio lists Flutter, Dart, and Firebase Hosting. `public/images/learning-deck.png` is the supplied screenshot, copied without visual alteration. The user’s October 2026 notes state that the friend conversation motivated the project, that the review scheduler implements the FSRS algorithm, and that the design drew on Material Design 3. No user counts, learning gains, cloud synchronization, or native mobile release is claimed.
+- Allergy UI/UX: university coursework; Sota led a five-person team, handled overall development with HTML/CSS/JavaScript because no other member had development experience, coordinated progress, and presented the proposal (per the user’s October 2026 notes). The case study describes the 14-allergen selection that hides matching menu items, as shown on the public site. The user supplied the live project URL, https://t-box.f5.si/. Its public screen was captured on 15 October 2026 and is used on the home page and case study, with a direct external link. The screen shows a T BOX cafeteria menu with allergen-selection controls. The screenshot is documentary; it does not imply that Sota built every part of the underlying cafeteria website.
+- Kaggle is described as current learning, with no rankings or awards claimed.
+- This portfolio is also listed as a project, with an actual 1440×900 capture of its Japanese home page in `public/images/portfolio-desktop.webp`. Its case study describes the Astro implementation, visual design, manual language switch, responsive layout, and accessible interactions present in the source; no audience or performance results are claimed.
+- No HPC or parallel-programming experience, ACM selection, or unverified project results are claimed.
+- The AI screenshot, hackathon group photograph, and Brisbane photograph come from the supplied presentation. The cafeteria screenshot was captured directly from the user-provided public site and converted to WebP without changing its content. Images are not generated.
+
+Edit the home copy in `src/components/Home.astro`, case studies in `src/data/projects.ts`, and CV copy in `src/components/CV.astro`.
+
+## Design references
+
+- [Haruta Isoda’s portfolio](https://isodaharuta.com/) — composition and visual direction
+- [Digital Agency design system overview](https://www.digital.go.jp/policies/servicedesign/designsystem)
+- [Digital Agency Design System foundations](https://design.digital.go.jp/dads/foundations/)
+- [Color](https://design.digital.go.jp/dads/foundations/color/)
+- [Typography](https://design.digital.go.jp/dads/foundations/typography/)
+- [Layout](https://design.digital.go.jp/dads/foundations/layout/)
+- [Spacing](https://design.digital.go.jp/dads/foundations/spacing/)
+- [Link text](https://design.digital.go.jp/dads/foundations/link-text/)
+- [Lucide for Astro](https://lucide.dev/guide/astro)
+
+The revised visual direction references the spacious, personal composition of Haruta Isoda’s portfolio: a large central mark, vertical Japanese name, quiet uppercase navigation, an image-led two-column work grid, and restrained colors. The SH linework in `PersonalMark.astro` is original vector artwork; no illustrations, photographs, logo, or biography were copied from the reference site.
+
+DADS remains the foundation for readability and interaction: Noto Sans JP (400/700), 8px-based spacing, underlined text links, 8px control corners, minimum 44px targets, and yellow/black focus indicators. The personal palette uses paper white, charcoal, and muted green, with blue reserved for ordinary text links. Noto Sans JP is requested from Google Fonts with system fallbacks. This is an independent personal portfolio and does not claim official affiliation or conformance certification.
+
+The About section pairs the name and profile facts with a large circular portrait. A fine outer ring, paper-colored mat, and slightly offset pale green backing frame the photo; a small original SH mark sits along its lower-right edge. The decoration stays inside the responsive photo area and is hidden from assistive technology. A separate row aligns the introductory headline with the narrative and CV link. On mobile, the reading order is name, portrait, profile facts, then introduction. Its 16px body text, 1.75 line height, consistent spacing, and visible link underline follow the referenced typography, layout, spacing, and link-text guidance.
+
+`src/styles/global.css` defines the shared foundations, home composition, responsive layouts, and reduced-motion behavior. `src/styles/interior.css` styles the case studies and printable CV. Lucide icons are rendered as SVG at build time; decorative icons are hidden from assistive technology. The SH mark’s entrance animation is disabled when reduced motion is requested.
+
+`src/components/WebsitePreview.astro` presents the cafeteria, Learning Deck, and portfolio screenshots in compact previews on the home page and at their full aspect ratios on the case studies. The frame is HTML/CSS. The underlying sites are not embedded in iframes. External project links open in a new tab, include `noopener noreferrer`, and are labeled for assistive technology.
+
+## Validation
+
+`npm run build` generates every static route. `npm run verify` checks Japanese default pages, English routes, legacy Japanese aliases, per-page language switches, language-preserving navigation, canonical and language-alternate metadata, local links and fragment targets, single H1/main landmarks, image alternatives and dimensions, duplicate IDs, private-data exclusions, and key text/background contrast ratios. It does not replace browser testing. The About redesign was rendered in a local headless Chrome browser from the static build at widths of 320, 390, 768, 961, and 1440px in both languages, and desktop/mobile screenshots were visually reviewed. The translated English home page was additionally checked at 320, 390, and 1440px across About, Work, and Experience, with a Japanese 320px regression check. All four final views had no horizontal overflow or runtime/network errors, loaded all six images, and rendered the scholarship link correctly. The narrow Work cards now shrink within their grid instead of widening the page.
+
+The source is saved in the Site’s Git repository. `.openai/hosting.json` preserves the project identity and declares `dist/` as the static output.

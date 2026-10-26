@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.tar.gz
+
+# Local-only folders (never publish)
+.design-review/
+.sites-source/
+sota-hirose-portfolio/
+.claude/

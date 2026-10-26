@@ -1,0 +1,68 @@
+---
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import WebsitePreview from './WebsitePreview.astro';
+import { projects, projectSlugs, projectWebsites, projectScreenshots, type Language, type ProjectSlug } from '../data/projects';
+interface Props { lang: Language; slug: ProjectSlug }
+const { lang, slug } = Astro.props;
+const ja = lang === 'ja';
+const base = ja ? '/' : '/en/';
+const project = projects[slug][lang];
+const website = projectWebsites[slug];
+const websiteHost = website ? new URL(website).host : '';
+const screenshot = projectScreenshots[slug];
+const ai = slug === 'discussion-ai';
+const nextSlug = projectSlugs[(projectSlugs.indexOf(slug) + 1) % projectSlugs.length];
+const nextProject = projects[nextSlug][lang];
+const facts = [
+  { label: ja ? '担当' : 'MY ROLE', value: project.role },
+  { label: ja ? '制作の場' : 'CONTEXT', value: project.context },
+  { label: ja ? '技術・取り組み' : 'TOOLS & FOCUS', value: project.tools },
+  { label: ja ? '成果物' : 'DELIVERABLE', value: project.deliverable },
+];
+const sections = [
+  { id: 'challenge', label: ja ? '制作の背景' : 'Background & purpose' },
+  { id: 'contribution', label: ja ? '自分の担当' : 'My role' },
+  { id: 'approach', label: ja ? '工夫したこと' : 'Design decisions' },
+  { id: 'learning', label: ja ? '成果と学び' : 'Outcome & learning' },
+];
+---
+<Layout lang={lang} title={slug === 'portfolio' ? project.title : `${project.title} — Sota Hirose`} description={project.intro}>
+  <div class="container case-header"><a class="back-link" href={`${base}#projects`}><ArrowLeft size={20} aria-hidden="true" />{ja ? '作品一覧に戻る' : 'Back to projects'}</a><p class="eyebrow">{project.category}</p><h1>{project.title}</h1><p class="case-intro">{project.intro}</p>{website && <div class="case-website-link"><a class="button primary" href={website} target="_blank" rel="noopener noreferrer" aria-label={ja ? '作品サイトを開く（新しいタブ）' : 'Visit the project website (opens in a new tab)'}>{ja ? '作品サイトを開く' : 'Visit the website'}<ExternalLink size={20} aria-hidden="true" /></a><a href={website} target="_blank" rel="noopener noreferrer" aria-label={ja ? `${websiteHost}を開く（新しいタブ）` : `Open ${websiteHost} in a new tab`}>{websiteHost}</a></div>}<dl class="case-facts">{facts.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl></div>
+  <div class="container">
+    {ai ? <figure class="case-main-figure"><div class="case-screenshot"><img src={screenshot.src} alt={project.imageAlt} width={screenshot.width} height={screenshot.height} fetchpriority="high" /></div><figcaption>{project.caption}</figcaption></figure> : <figure class="case-main-figure website-case-figure"><WebsitePreview {...screenshot} alt={project.imageAlt} eager /><figcaption>{project.caption}</figcaption></figure>}
+  </div>
+  <div class="container case-body">
+    <nav class="case-index" aria-label={ja ? 'このページの目次' : 'On this page'}>
+      <p class="meta">{ja ? 'このページの内容' : 'ON THIS PAGE'}</p>
+      {sections.map(section => <a href={`#${section.id}`}>{section.label}</a>)}
+    </nav>
+    <div class="case-content">
+      <section id="challenge">
+        <p class="eyebrow">01 — {sections[0].label}</p>
+        <h2>{project.problemTitle}</h2>
+        <p>{project.problem}</p>
+      </section>
+      <section id="contribution">
+        <p class="eyebrow">02 — {sections[1].label}</p>
+        <h2>{project.contributionTitle}</h2>
+        {project.contributionLead && <p class="contribution-lead">{project.contributionLead}</p>}
+        <div class="contribution-list">{project.contributions.map((item, index) => <article><span class="contribution-number">0{index + 1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></article>)}</div>
+      </section>
+      <section id="approach">
+        <p class="eyebrow">03 — {sections[2].label}</p>
+        <h2>{project.solutionTitle}</h2>
+        <div class="approach-list">{project.approaches.map(item => <article><h3>{item.title}</h3>{item.paragraphs.map(paragraph => <p>{paragraph}</p>)}</article>)}</div>
+      </section>
+      <section id="learning">
+        <p class="eyebrow">04 — {sections[3].label}</p>
+        <h2>{project.learningTitle}</h2>
+        <p>{project.learning}</p>
+        <div class="outcome-note"><p class="meta">{ja ? '制作の成果' : 'THE RESULT'}</p><p>{project.outcome}</p></div>
+      </section>
+    </div>
+  </div>
+  {ai && <div class="container team-section"><figure><img src="/images/hackathon-team.webp" alt={ja ? 'Microsoftでのハッカソン参加者の集合写真' : 'A group photo of participants at the Microsoft hackathon.'} width="1400" height="1867" loading="lazy" /><figcaption>{project.teamCaption}</figcaption></figure><div><p class="eyebrow">{ja ? '一緒につくる' : 'BUILDING TOGETHER'}</p><h2>{ja ? 'チームで学ぶ、伝える。' : 'Learning through collaboration.'}</h2><p>{ja ? '一人で学んできた技術を、チームの制作に持ち寄る。ハッカソンは、実装からデモまでを経験する機会になりました。' : 'The hackathon was a chance to bring what I had learned independently into a team project, and to take part in the journey from implementation to demonstration.'}</p></div></div>}
+  <section class="next-project container"><div><p class="eyebrow">{ja ? 'もう一つの作品' : 'EXPLORE ANOTHER PROJECT'}</p><h2>{nextProject.title}</h2></div><a class="button secondary" href={`${base}projects/${nextSlug}/`}>{ja ? '作品を見る' : 'View project'}<ArrowRight size={20} aria-hidden="true" /></a></section>
+  <div class="container case-contact"><p>{ja ? '活動や取り組みについてのお問い合わせはこちらから。' : 'Interested in my work or in learning together?'}</p><a class="text-link" href={`${base}#contact`}>{ja ? '連絡する' : 'Get in touch'}<ArrowUpRight size={20} aria-hidden="true" /></a></div>
+</Layout>
