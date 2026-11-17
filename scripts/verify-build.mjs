@@ -97,7 +97,7 @@ const pairs = [
   ['Visited link', '#884898', '#f7f7f3'],
   ['Body on white tiles', '#262521', '#ffffff'],
   ['Secondary text on white', '#62615a', '#ffffff'],
-  ['Text on the lime accent', '#111110', '#c8f560'],
+  ['Text on the sky-blue accent', '#111110', '#a0d8ef'],
   ['Primary button', '#f7f7f3', '#111110'],
   ['Secondary text on dark sections', '#b4b3ab', '#111110'],
   ['Accent labels on dark sections', '#ff5b24', '#111110'],

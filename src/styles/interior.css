@@ -14,7 +14,7 @@
 .case-facts dd { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.6; }
 .case-main-figure { margin-top: 64px; }
 .case-visual { position: relative; isolation: isolate; max-width: 1080px; margin-inline: auto; padding: 0 22px 22px 0; }
-.case-block { position: absolute; inset: 22px 0 0 22px; z-index: -1; background: var(--accent, var(--lime)); }
+.case-block { position: absolute; inset: 22px 0 0 22px; z-index: -1; background: var(--accent, var(--brand)); }
 .case-main-figure figcaption,.team-section figcaption { max-width: 1080px; margin-inline: auto; padding-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .case-body { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 80px; padding-block: 104px; }
 .case-index { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; }
@@ -37,7 +37,7 @@
 .approach-list article + article { margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--line); }
 .approach-list h3 { margin-bottom: 14px; font-size: 22px; font-weight: 900; line-height: 1.5; }
 .approach-list p + p { margin-top: 16px; }
-.outcome-note { margin-top: 44px; padding: 32px 36px; background: var(--lime); color: var(--ink); }
+.outcome-note { margin-top: 44px; padding: 32px 36px; background: var(--brand); color: var(--ink); }
 .outcome-note .meta { margin-bottom: 8px; color: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: .08em; }
 .team-section { display: grid; grid-template-columns: 300px 1fr; gap: 64px; align-items: center; max-width: 1000px; padding-bottom: 104px; }
 .team-section img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 80%; }

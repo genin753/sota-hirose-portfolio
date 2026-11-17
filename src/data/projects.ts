@@ -21,7 +21,7 @@ export const projectAccents: Record<ProjectSlug, string> = {
   'learning-deck': '#a995ff',
   'discussion-ai': '#ff5b24',
   'allergy-ux': '#ffd23f',
-  'portfolio': '#c8f560',
+  'portfolio': '#a0d8ef',
 };
 
 export const projects = {
@@ -290,7 +290,7 @@ export const projects = {
       context: 'Personal portfolio website',
       tools: 'Astro, TypeScript, CSS',
       deliverable: 'Published bilingual website',
-      imageAlt: 'The Japanese homepage of Sota Hirose’s portfolio: a bold SH monogram on a lime disc against an off-white background, with the name set vertically in katakana.',
+      imageAlt: 'The Japanese homepage of Sota Hirose’s portfolio: a bold SH monogram on a sky-blue disc against an off-white background, with the name set vertically in katakana.',
       caption: 'The Japanese homepage of this portfolio website.',
       problemTitle: 'A single place for my work',
       problem: 'I wanted a single place where people could see all of the projects I have made so far. I was also interested in web development with Astro, so I built this portfolio as a way to put it into practice.',
@@ -298,7 +298,7 @@ export const projects = {
       contributionLead: 'As this is a personal project, I handled everything from design to implementation and publishing. My main areas of focus were the following.',
       contributions: [
         { title: 'Page structure with Astro', text: 'Astro components provide a shared layout for the homepage, project pages, and CV, with TypeScript used for project data and language handling.' },
-        { title: 'Typography and spacing', text: 'Type size, line spacing, dividing lines, and a black-and-white palette with a single lime accent organize the content and establish a consistent visual style.' },
+        { title: 'Typography and spacing', text: 'Type size, line spacing, dividing lines, and a black-and-white palette with a single sky-blue accent organize the content and establish a consistent visual style.' },
         { title: 'Responsive layout and accessible controls', text: 'The CSS adapts the layout to different screen widths. Visible keyboard focus, a skip link, and readable text contrast support navigation and reading.' },
       ],
       solutionTitle: 'Balancing a modern design with an interface anyone can use',
@@ -306,7 +306,7 @@ export const projects = {
         {
           title: 'Letting the work take center stage',
           paragraphs: [
-            'I limited the palette to off-white and black with a single lime accent, and used generous spacing so that project images and text take center stage. The homepage opens with a large, original SH monogram on a lime disc alongside my name set vertically in Japanese. As you scroll, the disc grows to fill the screen and reveals a short statement.',
+            'I limited the palette to off-white and black with a single sky-blue accent, and used generous spacing so that project images and text take center stage. The homepage opens with a large, original SH monogram on a sky-blue disc alongside my name set vertically in Japanese. As you scroll, the disc grows to fill the screen and reveals a short statement.',
           ],
         },
         {
@@ -335,7 +335,7 @@ export const projects = {
       context: '個人のポートフォリオサイト',
       tools: 'Astro, TypeScript, CSS',
       deliverable: '公開中の日英対応Webサイト',
-      imageAlt: 'ライムの円に重ねた太いSHのモノグラムと、縦書きのカタカナの名前を配置した、廣瀬颯太のポートフォリオの日本語ホーム画面。',
+      imageAlt: 'スカイブルーの円に重ねた太いSHのモノグラムと、縦書きのカタカナの名前を配置した、廣瀬颯太のポートフォリオの日本語ホーム画面。',
       caption: 'このポートフォリオサイトの日本語ホーム画面。',
       problemTitle: '作品を一覧できる場所をつくる',
       problem: 'これまでに制作してきた作品を、一つの場所でまとめて見られるようにしたいと考えたのが始まりです。ちょうどAstroを使ったWeb開発に興味を持っていたこともあり、実践の場としてこのポートフォリオサイトを制作しました。',
@@ -343,7 +343,7 @@ export const projects = {
       contributionLead: '個人開発のため、デザインから実装・公開までをすべて自分で担当しました。開発の中で主に取り組んだのは、次の3つです。',
       contributions: [
         { title: 'Astroによるページ構成', text: 'Astroのコンポーネントでホーム、作品詳細、経歴の共通レイアウトを構成し、作品データと言語の扱いにTypeScriptを使用しています。' },
-        { title: '文字組みと余白の設計', text: '文字の大きさや行間、区切り線、白と黒にライムを一色だけ加えた配色で、情報のまとまりとサイト全体の統一感を整えています。' },
+        { title: '文字組みと余白の設計', text: '文字の大きさや行間、区切り線、白と黒にスカイブルーを一色だけ加えた配色で、情報のまとまりとサイト全体の統一感を整えています。' },
         { title: '画面幅と操作への配慮', text: 'CSSで画面幅に合わせて配置を調整しています。キーボード操作時のフォーカス表示、本文へのスキップリンク、読みやすい文字のコントラストにも配慮しています。' },
       ],
       solutionTitle: 'モダンなデザインと、誰もが使いやすいUIの両立',
@@ -351,7 +351,7 @@ export const projects = {
         {
           title: '余白と配色で、作品を主役にする',
           paragraphs: [
-            '白に近い背景と黒を基調に、差し色をライム一色に絞り、余白を広く取ることで、作品の画像や文章が主役になるデザインにしました。トップページにはオリジナルのSHのロゴマークをライムの円に重ねて大きく配置し、縦書きの名前と組み合わせています。スクロールすると円が画面いっぱいに広がり、短いメッセージが現れます。',
+            '白に近い背景と黒を基調に、差し色をスカイブルー一色に絞り、余白を広く取ることで、作品の画像や文章が主役になるデザインにしました。トップページにはオリジナルのSHのロゴマークをスカイブルーの円に重ねて大きく配置し、縦書きの名前と組み合わせています。スクロールすると円が画面いっぱいに広がり、短いメッセージが現れます。',
           ],
         },
         {

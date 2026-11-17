@@ -1,5 +1,5 @@
 ---
-import { ArrowDown, ArrowRight, ArrowUpRight, Globe, GraduationCap, Users, BookOpen, Mail, Copy, FileText, ExternalLink } from '@lucide/astro';
+import { ArrowDown, ArrowRight, ArrowUpRight, Globe, GraduationCap, Users, BookOpen, Mail, Copy, FileText, ExternalLink, Trophy } from '@lucide/astro';
 import Layout from '../layouts/Layout.astro';
 import PersonalMark from './PersonalMark.astro';
 import WebsitePreview from './WebsitePreview.astro';
@@ -82,7 +82,7 @@ const linkedInLabel = ja ? 'LinkedInで廣瀬颯太のプロフィールを見�
           <a class="scroll-cue" href="#about" aria-label={ja ? '私について読む' : 'Scroll to about'}><span>Scroll</span><span class="scroll-line" aria-hidden="true"></span><ArrowDown size={18} aria-hidden="true" /></a>
         </div>
       </div>
-      <p class="hero-statement">{ja ? <>つくりながら学び、<br />人に届く技術へ。</> : <>Learning by building.<br />Designing for people.</>}</p>
+      <p class="hero-statement" lang="en">Learning by building.<br />Designing for people.</p>
     </div>
   </section>
 
@@ -129,7 +129,7 @@ const linkedInLabel = ja ? 'LinkedInで廣瀬颯太のプロフィールを見�
               <p class="work-desc">{work.desc}</p>
               <ul class="work-tags" aria-label={work.tagsLabel}>{work.tags.map(tag => <li>{tag}</li>)}</ul>
               <div class="work-actions">
-                <a class="btn btn-lime" href={`${base}projects/${work.slug}/`}><span>View project<span class="sr-only">: {work.title}</span></span><ArrowRight size={18} aria-hidden="true" /></a>
+                <a class="btn btn-brand" href={`${base}projects/${work.slug}/`}><span>View project<span class="sr-only">: {work.title}</span></span><ArrowRight size={18} aria-hidden="true" /></a>
                 {work.site?.href && <a class="btn btn-light" href={work.site.href} target="_blank" rel="noopener noreferrer" aria-label={work.site.aria}><span>{work.site.label}</span><ExternalLink size={16} aria-hidden="true" /></a>}
               </div>
             </div>
@@ -149,13 +149,14 @@ const linkedInLabel = ja ? 'LinkedInで廣瀬颯太のプロフィールを見�
           <h3>{ja ? 'シンガポール国立大学での授業参加' : 'Learning at the National University of Singapore'}</h3>
           <p>{ja ? 'シンガポール国立大学（NUS）で、金融工学と人工知能に関する授業を聴講させていただきました。将来の学習や海外進学について考えさせられるとても有意義な講義でした。' : 'I audited classes in financial engineering and artificial intelligence at the National University of Singapore (NUS). The lectures gave me a valuable opportunity to reflect on my future studies and opportunities for further education abroad.'}</p>
         </article>
-        <article class="tile tile-story tile-lime" style="grid-area:story-intl" data-reveal>
+        <article class="tile tile-story tile-brand" style="grid-area:story-intl" data-reveal>
           <p class="tile-label"><Globe size={18} aria-hidden="true" />INTERNATIONAL EXPERIENCE</p>
           <h3>{ja ? '留学から、次の挑戦へ' : 'Taking learning across borders'}</h3>
           <p>{ja ? 'ブリスベンでのクイーンズランド大学にて留学を経験。帰国後は、体験談の発表や体験記の執筆、留学を検討する学生への情報共有を通じて、経験を次の人につなげています。' : 'I studied abroad at the University of Queensland in Brisbane. Since returning to Japan, I’ve been sharing my experiences through presentations, written accounts, and information for students considering study abroad.'}</p>
           <p class="inline-note">{ja ? '実用英語技能検定 準1級 / 2024年3月' : 'EIKEN Grade Pre-1 · March 2024'}</p>
         </article>
         <figure class="tile tile-photo tile-brisbane" data-reveal><img src="/images/brisbane.webp" alt={ja ? '短期留学で訪れたオーストラリア・ブリスベンの夜景' : 'Brisbane at night, during my short-term study abroad in Australia.'} width="1000" height="1332" loading="lazy" /><figcaption><Globe size={16} aria-hidden="true" />Brisbane, Australia</figcaption></figure>
+        <figure class="tile tile-photo tile-squash" data-reveal><img src="/images/squash-match.webp" alt={ja ? 'スカッシュの公式戦で、コート上で大きく踏み込んでラケットを振る様子' : 'Lunging to play a shot on court during an official squash match.'} width="1016" height="1242" loading="lazy" /><figcaption><Trophy size={16} aria-hidden="true" />Official match</figcaption></figure>
         <article class="tile tile-story tile-ink" style="grid-area:story-squash" data-reveal>
           <p class="tile-label"><Users size={18} aria-hidden="true" />COMMUNITY</p>
           <h3>{ja ? 'スカッシュを通じたつながりづくり' : 'Building connections through squash'}</h3>
