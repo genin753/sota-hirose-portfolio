@@ -65,9 +65,9 @@ const works: Work[] = [
     tags: ['Astro', 'TypeScript', ja ? 'レスポンシブデザイン' : 'Responsive design'],
   },
 ];
-/* Archived stream of the official match the squash photo comes from. Set `start` (seconds) to open at a specific moment. */
-const matchVideo = { id: 'P15EQXnLZdU', start: 0, title: '【A/1日目】第45回関西学生スカッシュ選手権新人戦大会', channel: 'Squash Supporter' };
-const matchVideoUrl = `https://www.youtube.com/live/${matchVideo.id}${matchVideo.start ? `?t=${matchVideo.start}` : ''}`;
+/* Archived stream of the official match the squash photo comes from. `start` is in seconds: 34 min 41 s into the stream. */
+const matchVideo = { id: 'P15EQXnLZdU', start: 34 * 60 + 41, title: '【A/1日目】第45回関西学生スカッシュ選手権新人戦大会', channel: 'Squash Supporter' };
+const matchVideoUrl = `https://www.youtube.com/live/${matchVideo.id}${matchVideo.start ? `?t=${matchVideo.start}s` : ''}`;
 const linkedInLabel = ja ? 'LinkedInで廣瀬颯太のプロフィールを見る（新しいタブ）' : 'View Sota Hirose’s LinkedIn profile (opens in a new tab)';
 ---
 <Layout lang={lang} isHome title={ja ? '廣瀬颯太 — ポートフォリオ' : 'Sota Hirose — Portfolio'} description={ja ? '神戸大学システム情報学部の廣瀬颯太。AI・データ分析・人を中心に考えるUIに関心を持つ学部生のポートフォリオです。' : undefined}>
