@@ -1,5 +1,5 @@
 ---
-import { ArrowDown, ArrowRight, ArrowUpRight, Globe, GraduationCap, Users, BookOpen, Mail, Copy, FileText, ExternalLink, Trophy } from '@lucide/astro';
+import { ArrowDown, ArrowRight, ArrowUpRight, Globe, GraduationCap, Users, BookOpen, Mail, Copy, FileText, ExternalLink, Trophy, Play, X } from '@lucide/astro';
 import Layout from '../layouts/Layout.astro';
 import PersonalMark from './PersonalMark.astro';
 import WebsitePreview from './WebsitePreview.astro';
@@ -65,6 +65,9 @@ const works: Work[] = [
     tags: ['Astro', 'TypeScript', ja ? 'レスポンシブデザイン' : 'Responsive design'],
   },
 ];
+/* Archived stream of the official match the squash photo comes from. Set `start` (seconds) to open at a specific moment. */
+const matchVideo = { id: 'P15EQXnLZdU', start: 0, title: '【A/1日目】第45回関西学生スカッシュ選手権新人戦大会', channel: 'Squash Supporter' };
+const matchVideoUrl = `https://www.youtube.com/live/${matchVideo.id}${matchVideo.start ? `?t=${matchVideo.start}` : ''}`;
 const linkedInLabel = ja ? 'LinkedInで廣瀬颯太のプロフィールを見る（新しいタブ）' : 'View Sota Hirose’s LinkedIn profile (opens in a new tab)';
 ---
 <Layout lang={lang} isHome title={ja ? '廣瀬颯太 — ポートフォリオ' : 'Sota Hirose — Portfolio'} description={ja ? '神戸大学システム情報学部の廣瀬颯太。AI・データ分析・人を中心に考えるUIに関心を持つ学部生のポートフォリオです。' : undefined}>
@@ -146,30 +149,53 @@ const linkedInLabel = ja ? 'LinkedInで廣瀬颯太のプロフィールを見�
         <figure class="tile tile-photo tile-nus" data-reveal><img src="/images/nus-campus.webp" alt={ja ? 'シンガポール国立大学の構内にある、木々に囲まれた「#NUS」のモニュメント' : 'The #NUS sign surrounded by greenery on the campus of the National University of Singapore.'} width="1000" height="1332" loading="lazy" /><figcaption><GraduationCap size={16} aria-hidden="true" />NUS, Singapore</figcaption></figure>
         <article class="tile tile-story" style="grid-area:story-nus" data-reveal>
           <p class="tile-label"><GraduationCap size={18} aria-hidden="true" />CLASSES AT NUS</p>
+          <div class="tile-body">
           <h3>{ja ? 'シンガポール国立大学での授業参加' : 'Learning at the National University of Singapore'}</h3>
           <p>{ja ? 'シンガポール国立大学（NUS）で、金融工学と人工知能に関する授業を聴講させていただきました。将来の学習や海外進学について考えさせられるとても有意義な講義でした。' : 'I audited classes in financial engineering and artificial intelligence at the National University of Singapore (NUS). The lectures gave me a valuable opportunity to reflect on my future studies and opportunities for further education abroad.'}</p>
+          </div>
         </article>
         <article class="tile tile-story tile-brand" style="grid-area:story-intl" data-reveal>
           <p class="tile-label"><Globe size={18} aria-hidden="true" />INTERNATIONAL EXPERIENCE</p>
+          <div class="tile-body">
           <h3>{ja ? '留学から、次の挑戦へ' : 'Taking learning across borders'}</h3>
           <p>{ja ? 'ブリスベンでのクイーンズランド大学にて留学を経験。帰国後は、体験談の発表や体験記の執筆、留学を検討する学生への情報共有を通じて、経験を次の人につなげています。' : 'I studied abroad at the University of Queensland in Brisbane. Since returning to Japan, I’ve been sharing my experiences through presentations, written accounts, and information for students considering study abroad.'}</p>
           <p class="inline-note">{ja ? '実用英語技能検定 準1級 / 2024年3月' : 'EIKEN Grade Pre-1 · March 2024'}</p>
+          </div>
         </article>
         <figure class="tile tile-photo tile-brisbane" data-reveal><img src="/images/brisbane.webp" alt={ja ? '短期留学で訪れたオーストラリア・ブリスベンの夜景' : 'Brisbane at night, during my short-term study abroad in Australia.'} width="1000" height="1332" loading="lazy" /><figcaption><Globe size={16} aria-hidden="true" />Brisbane, Australia</figcaption></figure>
-        <figure class="tile tile-photo tile-squash" data-reveal><img src="/images/squash-match.webp" alt={ja ? 'スカッシュの公式戦で、コート上で大きく踏み込んでラケットを振る様子' : 'Lunging to play a shot on court during an official squash match.'} width="1016" height="1242" loading="lazy" /><figcaption><Trophy size={16} aria-hidden="true" />Official match</figcaption></figure>
+        <figure class="tile tile-photo tile-squash" data-reveal>
+          <a class="tile-video" href={matchVideoUrl} target="_blank" rel="noopener noreferrer" data-video-id={matchVideo.id} data-video-start={matchVideo.start} data-video-title={matchVideo.title} aria-label={ja ? '公式戦の動画を再生する' : 'Play the video of the official match'}>
+            <img src="/images/squash-match.webp" alt={ja ? 'スカッシュの公式戦で、コート上で大きく踏み込んでラケットを振る様子' : 'Lunging to play a shot on court during an official squash match.'} width="1016" height="1242" loading="lazy" />
+            <span class="tile-play" aria-hidden="true"><Play size={26} /></span>
+          </a>
+          <figcaption><Trophy size={16} aria-hidden="true" />Official match</figcaption>
+        </figure>
         <article class="tile tile-story tile-ink" style="grid-area:story-squash" data-reveal>
           <p class="tile-label"><Users size={18} aria-hidden="true" />COMMUNITY</p>
+          <div class="tile-body">
           <h3>{ja ? 'スカッシュを通じたつながりづくり' : 'Building connections through squash'}</h3>
           <p>{ja ? '神戸大学でスカッシュの学生団体を仲間と立ち上げ、主務及び広報を担当。活動では大会に出場したり、毎週の他大学の学生も交えた練習会に参加し、スポーツを通じて体力だけでなく社会性も培っています。' : 'I co-founded a student squash group at Kobe University and handle its administration and publicity. I compete in tournaments and take part in weekly practice sessions with students from other universities, developing both physical fitness and social skills through sport.'}</p>
+          </div>
         </article>
         <article class="tile tile-story tile-zkai" data-reveal>
           <p class="tile-label"><BookOpen size={18} aria-hidden="true" />SCHOLARSHIP</p>
+          <div class="tile-body">
           <h3>{ja ? 'Z会奨学生 第6期生' : 'Z-kai Scholarship · 6th cohort'}</h3>
           <p>{ja ? <>社会を本気で変えたい学生が集う、Z会奨学金の第6期奨学生に採用されています。制度の詳細は<a href="https://www.zkai.co.jp/home/scholarship/">こちら</a>をご覧ください。</> : <>I was selected for the sixth cohort of the Z-kai Scholarship, which brings together students committed to changing society. Learn more about <a href="https://www.zkai.co.jp/home/scholarship/">the scholarship program</a>.</>}</p>
+          </div>
         </article>
       </div>
     </div>
   </section>
+
+  <dialog class="video-dialog" id="match-video" aria-labelledby="match-video-title">
+    <div class="video-dialog-head">
+      <h2 id="match-video-title">{ja ? 'スカッシュ公式戦の動画' : 'Official squash match video'}</h2>
+      <form method="dialog"><button class="video-close" type="submit" aria-label={ja ? '動画を閉じる' : 'Close the video'}><X size={22} aria-hidden="true" /></button></form>
+    </div>
+    <div class="video-frame" data-video-frame></div>
+    <p class="video-dialog-foot"><a href={matchVideoUrl} target="_blank" rel="noopener noreferrer"><span lang="ja">{matchVideo.title}</span><span>— {matchVideo.channel}（YouTube）</span><ExternalLink size={16} aria-hidden="true" /></a></p>
+  </dialog>
 
   <section class="contact-section" id="contact" data-tone="ink" aria-labelledby="contact-heading">
     <div class="contact-mark" aria-hidden="true"><PersonalMark bold /></div>
@@ -193,6 +219,28 @@ const linkedInLabel = ja ? 'LinkedInで廣瀬颯太のプロフィールを見�
     </div>
   </section>
   <script>
+    /* Clicking the match photo plays the video in a dialog; without scripting the link simply opens YouTube. */
+    const videoDialog = document.querySelector<HTMLDialogElement>('#match-video');
+    const videoFrame = videoDialog?.querySelector<HTMLElement>('[data-video-frame]');
+    document.querySelectorAll<HTMLAnchorElement>('[data-video-id]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (!videoDialog || !videoFrame || typeof videoDialog.showModal !== 'function') return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const start = Number(link.dataset.videoStart) || 0;
+        const player = document.createElement('iframe');
+        player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.videoId}?autoplay=1&rel=0${start ? `&start=${start}` : ''}`;
+        player.title = link.dataset.videoTitle || '';
+        player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        player.allowFullscreen = true;
+        player.referrerPolicy = 'strict-origin-when-cross-origin';
+        videoFrame.replaceChildren(player);
+        videoDialog.showModal();
+      });
+    });
+    videoDialog?.addEventListener('close', () => videoFrame?.replaceChildren());
+    videoDialog?.addEventListener('click', event => { if (event.target === videoDialog) videoDialog.close(); });
+
     document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach(button => {
       button.addEventListener('click', async () => {
         const status = button.closest('.contact-actions')?.querySelector('.copy-status');
