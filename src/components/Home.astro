@@ -3,7 +3,8 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Globe, GraduationCap, Users, BookO
 import Layout from '../layouts/Layout.astro';
 import PersonalMark from './PersonalMark.astro';
 import WebsitePreview from './WebsitePreview.astro';
-import { projects, projectWebsites, projectScreenshots } from '../data/projects';
+import SectionOpener from './SectionOpener.astro';
+import { projects, projectWebsites, projectScreenshots, projectAccents, type ProjectSlug } from '../data/projects';
 interface Props { lang: 'en' | 'ja' }
 const { lang } = Astro.props;
 const ja = lang === 'ja';
@@ -19,103 +20,173 @@ const skills = ja ? [
   { stage: 'High school', tech: 'Python', detail: 'I taught myself Python and practiced using it to solve mathematical problems. I’m now expanding into data analysis through Kaggle.' },
   { stage: 'Since starting university', tech: 'React / Azure APIs / Flutter', detail: 'I’m working on an AI prototype with a team and a learning app built with Flutter. See the Work section below for details.' },
 ];
+type Work = { slug: ProjectSlug; coverAria: string; title: string; type: string; desc: string; alt: string; tagsLabel: string; tags: string[]; site?: { href: string | null; label: string; aria: string } };
+const works: Work[] = [
+  {
+    slug: 'learning-deck',
+    coverAria: ja ? 'Learning Deckの詳細を見る' : 'View the Learning Deck project',
+    title: learningDeck.title,
+    type: 'WEB APP / PERSONAL PROJECT',
+    desc: ja ? '直観的なUIと快適なユーザー体験を目指した、Flutter製の単語帳アプリです。' : 'A Flutter flashcard app designed around an intuitive interface and a smooth user experience.',
+    alt: learningDeck.imageAlt,
+    tagsLabel: ja ? '使用技術' : 'Technologies used',
+    tags: ['Flutter', 'Dart', 'Firebase Hosting'],
+    site: { href: projectWebsites['learning-deck'], label: ja ? 'アプリを開く' : 'Open app', aria: ja ? 'Learning Deckを開く（新しいタブ）' : 'Open Learning Deck (opens in a new tab)' },
+  },
+  {
+    slug: 'discussion-ai',
+    coverAria: ja ? 'Mind Canvasの詳細を見る' : 'View the Mind Canvas project',
+    title: ja ? 'Mind Canvas — 議論を支援するAI議事録ツール' : 'Mind Canvas — an AI note-taking tool for discussions',
+    type: 'HACKATHON / TEAM PROJECT',
+    desc: ja ? 'マインドマップによる発言の「見える化」。Microsoft様主催のハッカソンでの作品です。' : 'Visualizing discussion contributions with mind maps. Built during a hackathon hosted by Microsoft.',
+    alt: ja ? '意見間の関係と賛成度を可視化する、チーム制作のAIツールの実画面' : 'The team’s AI prototype, visualizing relationships between opinions and levels of agreement.',
+    tagsLabel: ja ? '技術と担当' : 'Tools and contribution',
+    tags: ['React', 'Azure APIs', ja ? 'フロントエンド' : 'Frontend'],
+  },
+  {
+    slug: 'allergy-ux',
+    coverAria: ja ? 'アレルギーのある人のためのUI/UXの詳細を見る' : 'View the allergy UI/UX project',
+    title: ja ? 'アレルギーのある人のためのUI/UX' : 'Designing for people with allergies',
+    type: 'UI・UX / UNIVERSITY COURSEWORK',
+    desc: ja ? '「学食をすべての人に」をテーマに作成したWebサイトです。作成チームのリーダーを務めました。' : 'A website built around the idea of a university cafeteria for everyone. I led the development team.',
+    alt: ja ? 'T BOXカフェテリアの実画面。アレルゲン選択のUIと食堂メニュー。' : 'Actual T BOX cafeteria website with allergen-selection controls and menu photos.',
+    tagsLabel: ja ? '取り組みと担当' : 'Focus and contribution',
+    tags: [ja ? 'ユーザー調査' : 'User research', 'UI・UX', ja ? 'リーダーシップ' : 'Team lead'],
+    site: { href: projectWebsites['allergy-ux'], label: ja ? 'サイトを開く' : 'Visit website', aria: ja ? '作品サイトを開く（新しいタブ）' : 'Visit the project website (opens in a new tab)' },
+  },
+  {
+    slug: 'portfolio',
+    coverAria: ja ? 'Sota Hirose — Portfolioの詳細を見る' : 'View the Sota Hirose — Portfolio project',
+    title: portfolio.title,
+    type: 'WEB DESIGN / PERSONAL PROJECT',
+    desc: ja ? '私の経歴が簡潔に伝わるように、デザインにこだわって作成したサイトです。' : 'Built with Astro and TypeScript, with considered spacing and typography for a readable layout on desktop and mobile.',
+    alt: portfolio.imageAlt,
+    tagsLabel: ja ? '使用技術と取り組み' : 'Technologies and focus',
+    tags: ['Astro', 'TypeScript', ja ? 'レスポンシブデザイン' : 'Responsive design'],
+  },
+];
+const linkedInLabel = ja ? 'LinkedInで廣瀬颯太のプロフィールを見る（新しいタブ）' : 'View Sota Hirose’s LinkedIn profile (opens in a new tab)';
 ---
 <Layout lang={lang} isHome title={ja ? '廣瀬颯太 — ポートフォリオ' : 'Sota Hirose — Portfolio'} description={ja ? '神戸大学システム情報学部の廣瀬颯太。AI・データ分析・人を中心に考えるUIに関心を持つ学部生のポートフォリオです。' : undefined}>
-  <section class="portfolio-hero container" aria-labelledby="hero-heading">
-    <div class="hero-social"><a href="mailto:tarorian753@gmail.com" aria-label={ja ? 'メールで連絡する' : 'Send me an email'}><Mail size={22} aria-hidden="true" /></a><a href={`${base}cv/`} aria-label={ja ? '経歴を見る' : 'View my CV'}><FileText size={22} aria-hidden="true" /></a></div>
-    <div class="hero-art" aria-hidden="true"><PersonalMark class="hero-mark" /><p>SOTA HIROSE</p></div>
-    <h1 class="hero-name" id="hero-heading" aria-label="Sota Hirose — 廣瀬颯太"><span aria-hidden="true" lang="ja">ヒロセソウタ</span></h1>
-    <div class="hero-identity"><p>Kobe University</p><p>AI &amp; Data Analysis</p><p>Frontend Development</p></div>
-    <p class="hero-edition">PORTFOLIO — 2026</p>
-    <a class="scroll-cue" href="#about" aria-label={ja ? '私について読む' : 'Scroll to about'}><span>SCROLL</span><span class="scroll-line" aria-hidden="true"></span><ArrowDown size={18} aria-hidden="true" /></a>
+  <section class="hero" data-hero data-tone="paper" aria-labelledby="hero-heading">
+    <div class="hero-stage">
+      <div class="hero-fill" aria-hidden="true"></div>
+      <div class="hero-view">
+        <div class="hero-art" aria-hidden="true"><PersonalMark bold class="hero-mark" /></div>
+        <div class="hero-ui">
+          <p class="hero-label" aria-hidden="true">SOTA HIROSE</p>
+          <h1 class="hero-name" id="hero-heading" aria-label="Sota Hirose — 廣瀬颯太"><span aria-hidden="true" lang="ja">ヒロセソウタ</span></h1>
+          <div class="hero-social"><a href="mailto:tarorian753@gmail.com" aria-label={ja ? 'メールで連絡する' : 'Send me an email'}><Mail size={20} aria-hidden="true" /></a><a href={`${base}cv/`} aria-label={ja ? '経歴を見る' : 'View my CV'}><FileText size={20} aria-hidden="true" /></a></div>
+          <div class="hero-identity"><p>Kobe University</p><p>AI &amp; Data Analysis</p><p>Frontend Development</p></div>
+          <p class="hero-edition">Portfolio — 2026</p>
+          <a class="scroll-cue" href="#about" aria-label={ja ? '私について読む' : 'Scroll to about'}><span>Scroll</span><span class="scroll-line" aria-hidden="true"></span><ArrowDown size={18} aria-hidden="true" /></a>
+        </div>
+      </div>
+      <p class="hero-statement">{ja ? <>つくりながら学び、<br />人に届く技術へ。</> : <>Learning by building.<br />Designing for people.</>}</p>
+    </div>
   </section>
 
-  <section class="profile-section section container" id="about" aria-labelledby="about-heading">
-    <div class="editorial-heading"><h2 id="about-heading">ABOUT</h2><p>{ja ? '自己紹介' : 'About me'}<span>01</span></p></div>
-    <div class="profile-grid">
-      <div class="profile-identity">
-        <h3 class="profile-name">{ja ? '廣瀬 颯太' : 'Sota Hirose'}</h3>
-        <p class="profile-reading" lang={ja ? 'en' : 'ja'}>{ja ? 'Sota Hirose' : '廣瀬 颯太'}</p>
-      </div>
-      <figure class="profile-photo">
-        <div class="profile-photo-frame">
-          <img class="profile-portrait" src="/images/profile-photo.png" alt={ja ? '廣瀬颯太のプロフィール写真' : 'Portrait of Sota Hirose'} width="800" height="800" loading="lazy" decoding="async" />
+  <section class="about section" id="about" data-tone="paper" aria-labelledby="about-heading">
+    <div class="container">
+      <SectionOpener no="01" title="About" label={ja ? '自己紹介' : 'About me'} id="about-heading" />
+      <div class="about-grid">
+        <div class="profile-identity" data-reveal>
+          <h3 class="profile-name">{ja ? '廣瀬 颯太' : 'Sota Hirose'}</h3>
+          <p class="profile-reading" lang={ja ? 'en' : 'ja'}>{ja ? 'Sota Hirose' : '廣瀬 颯太'}</p>
         </div>
-        <span class="profile-photo-signature" aria-hidden="true"><PersonalMark class="profile-photo-mark" /></span>
-      </figure>
-      <dl class="profile-facts">
-        <div><dt>{ja ? '所属' : 'Education'}</dt><dd>{ja ? '神戸大学 システム情報学部' : 'Kobe University · Faculty of System Informatics'}<span>{ja ? 'システム情報学科 / 学部2年' : 'Department of System Informatics · 2nd year'}</span></dd></div>
-        <div><dt>{ja ? '関心' : 'Interests'}</dt><dd>{ja ? 'AI / データ分析 / UI・UX' : 'AI / Data Analysis / UI・UX'}</dd></div>
-        <div><dt>{ja ? '所在地' : 'Based in'}</dt><dd>{ja ? '大阪、日本' : 'Osaka, Japan'}</dd></div>
-      </dl>
-    </div>
-    <div class="profile-story">
-      <h3>{ja ? <>つくりながら学び、<br />人に届く技術へ。</> : <>Learning by building.<br />Designing for people.</>}</h3>
-      <div class="profile-narrative">
+        <figure class="profile-photo" data-reveal>
+          <img class="profile-portrait" src="/images/profile-photo.webp" alt={ja ? '廣瀬颯太のプロフィール写真' : 'Portrait of Sota Hirose'} width="800" height="800" loading="lazy" decoding="async" />
+        </figure>
+        <dl class="profile-facts" data-reveal>
+          <div><dt>{ja ? '所属' : 'Education'}</dt><dd>{ja ? '神戸大学 システム情報学部' : 'Kobe University · Faculty of System Informatics'}<span>{ja ? 'システム情報学科 / 学部2年' : 'Department of System Informatics · 2nd year'}</span></dd></div>
+          <div><dt>{ja ? '関心' : 'Interests'}</dt><dd>{ja ? 'AI / データ分析 / UI・UX' : 'AI / Data Analysis / UI・UX'}</dd></div>
+          <div><dt>{ja ? '所在地' : 'Based in'}</dt><dd>{ja ? '大阪、日本' : 'Osaka, Japan'}</dd></div>
+        </dl>
+      </div>
+      <div class="profile-story" data-reveal>
         <p>{ja ? 'AIやデータ分析、使いやすいインターフェースに関心を持つ学部生です。個人開発だけでなくチームでの開発も通じて、技術を身に付けながら、協調性、主体性、課題解決能力を磨いています。' : 'I’m an undergraduate interested in AI, data analysis, and user-friendly interfaces. Through personal and team projects, I’m developing my technical skills and my ability to collaborate, take initiative, and solve problems.'}</p>
         <p>{ja ? 'コードを書くこと、使う人の声を聞くこと、仲間と一つのものをつくること。いろいろな経験を重ねながら、技術を人の役に立つ形にする力を育てたいと考えています。' : 'Writing code, listening to users, and building something together. Through these experiences, I want to develop the ability to turn technology into something useful for people.'}</p>
-        <a class="profile-cv-link" href={`${base}cv/`}><span>{ja ? '詳しい経歴を見る' : 'View my CV'}</span><ArrowUpRight size={22} aria-hidden="true" /></a>
+        <a class="btn profile-cv-link" href={`${base}cv/`}><span>{ja ? '詳しい経歴を見る' : 'View my CV'}</span><ArrowUpRight size={20} aria-hidden="true" /></a>
+      </div>
+      <div class="learning-grid">{skills.map((skill, i) => <article data-reveal style={`--d:${i}`}><p class="learning-stage"><span>0{i + 1}</span>{skill.stage}</p><h3>{skill.tech}</h3><p>{skill.detail}</p></article>)}</div>
+    </div>
+  </section>
+
+  <section class="work section" id="projects" data-tone="ink" data-slide-host aria-labelledby="projects-heading">
+    <div class="bgword" aria-hidden="true"><div class="bgword-stick"><span data-slide>selected work selected work</span></div></div>
+    <div class="container">
+      <SectionOpener no="02" title="Work" label={ja ? 'これまでの作品集' : 'My projects'} id="projects-heading" />
+      <ol class="work-list">
+        {works.map((work, i) => (
+          <li class="work-item" style={`--accent:${projectAccents[work.slug]}`}>
+            <a class="work-cover-link" href={`${base}projects/${work.slug}/`} aria-label={work.coverAria} data-reveal>
+              <span class="work-block" aria-hidden="true"></span>
+              <WebsitePreview {...projectScreenshots[work.slug]} compact alt={work.alt} transitionName={`shot-${work.slug}`} />
+            </a>
+            <div class="work-body" data-reveal style="--d:1">
+              <p class="work-type"><span aria-hidden="true">0{i + 1}</span>{work.type}</p>
+              <h3 class="work-title">{work.title}</h3>
+              <p class="work-desc">{work.desc}</p>
+              <ul class="work-tags" aria-label={work.tagsLabel}>{work.tags.map(tag => <li>{tag}</li>)}</ul>
+              <div class="work-actions">
+                <a class="btn btn-lime" href={`${base}projects/${work.slug}/`}><span>View project<span class="sr-only">: {work.title}</span></span><ArrowRight size={18} aria-hidden="true" /></a>
+                {work.site?.href && <a class="btn btn-light" href={work.site.href} target="_blank" rel="noopener noreferrer" aria-label={work.site.aria}><span>{work.site.label}</span><ExternalLink size={16} aria-hidden="true" /></a>}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="experience section" id="experience" data-tone="paper" aria-labelledby="experience-heading">
+    <div class="container">
+      <SectionOpener no="03" title="Experience" label={ja ? '教室の外でも、学びを広げる' : 'Learning beyond the classroom'} id="experience-heading" />
+      <div class="mosaic">
+        <figure class="tile tile-photo tile-nus" data-reveal><img src="/images/nus-campus.webp" alt={ja ? 'シンガポール国立大学の構内にある、木々に囲まれた「#NUS」のモニュメント' : 'The #NUS sign surrounded by greenery on the campus of the National University of Singapore.'} width="1000" height="1332" loading="lazy" /><figcaption><GraduationCap size={16} aria-hidden="true" />NUS, Singapore</figcaption></figure>
+        <article class="tile tile-story" style="grid-area:story-nus" data-reveal>
+          <p class="tile-label"><GraduationCap size={18} aria-hidden="true" />CLASSES AT NUS</p>
+          <h3>{ja ? 'シンガポール国立大学での授業参加' : 'Learning at the National University of Singapore'}</h3>
+          <p>{ja ? 'シンガポール国立大学（NUS）で、金融工学と人工知能に関する授業を聴講させていただきました。将来の学習や海外進学について考えさせられるとても有意義な講義でした。' : 'I audited classes in financial engineering and artificial intelligence at the National University of Singapore (NUS). The lectures gave me a valuable opportunity to reflect on my future studies and opportunities for further education abroad.'}</p>
+        </article>
+        <article class="tile tile-story tile-lime" style="grid-area:story-intl" data-reveal>
+          <p class="tile-label"><Globe size={18} aria-hidden="true" />INTERNATIONAL EXPERIENCE</p>
+          <h3>{ja ? '留学から、次の挑戦へ' : 'Taking learning across borders'}</h3>
+          <p>{ja ? 'ブリスベンでのクイーンズランド大学にて留学を経験。帰国後は、体験談の発表や体験記の執筆、留学を検討する学生への情報共有を通じて、経験を次の人につなげています。' : 'I studied abroad at the University of Queensland in Brisbane. Since returning to Japan, I’ve been sharing my experiences through presentations, written accounts, and information for students considering study abroad.'}</p>
+          <p class="inline-note">{ja ? '実用英語技能検定 準1級 / 2024年3月' : 'EIKEN Grade Pre-1 · March 2024'}</p>
+        </article>
+        <figure class="tile tile-photo tile-brisbane" data-reveal><img src="/images/brisbane.webp" alt={ja ? '短期留学で訪れたオーストラリア・ブリスベンの夜景' : 'Brisbane at night, during my short-term study abroad in Australia.'} width="1000" height="1332" loading="lazy" /><figcaption><Globe size={16} aria-hidden="true" />Brisbane, Australia</figcaption></figure>
+        <article class="tile tile-story tile-ink" style="grid-area:story-squash" data-reveal>
+          <p class="tile-label"><Users size={18} aria-hidden="true" />COMMUNITY</p>
+          <h3>{ja ? 'スカッシュを通じたつながりづくり' : 'Building connections through squash'}</h3>
+          <p>{ja ? '神戸大学でスカッシュの学生団体を仲間と立ち上げ、主務及び広報を担当。活動では大会に出場したり、毎週の他大学の学生も交えた練習会に参加し、スポーツを通じて体力だけでなく社会性も培っています。' : 'I co-founded a student squash group at Kobe University and handle its administration and publicity. I compete in tournaments and take part in weekly practice sessions with students from other universities, developing both physical fitness and social skills through sport.'}</p>
+        </article>
+        <article class="tile tile-story tile-zkai" data-reveal>
+          <p class="tile-label"><BookOpen size={18} aria-hidden="true" />SCHOLARSHIP</p>
+          <h3>{ja ? 'Z会奨学生 第6期生' : 'Z-kai Scholarship · 6th cohort'}</h3>
+          <p>{ja ? <>社会を本気で変えたい学生が集う、Z会奨学金の第6期奨学生に採用されています。制度の詳細は<a href="https://www.zkai.co.jp/home/scholarship/">こちら</a>をご覧ください。</> : <>I was selected for the sixth cohort of the Z-kai Scholarship, which brings together students committed to changing society. Learn more about <a href="https://www.zkai.co.jp/home/scholarship/">the scholarship program</a>.</>}</p>
+        </article>
       </div>
     </div>
-    <div class="learning-grid">{skills.map((skill, i) => <article><p class="learning-stage"><span>0{i + 1}</span>{skill.stage}</p><h3>{skill.tech}</h3><p>{skill.detail}</p></article>)}</div>
   </section>
 
-  <section class="work-section section" id="projects" aria-labelledby="projects-heading"><div class="container">
-    <div class="editorial-heading"><h2 id="projects-heading">WORK</h2><p>{ja ? 'これまでの作品集' : 'My projects'}<span>02</span></p></div>
-    <div class="work-grid">
-      <article class="work-item"><a class="work-cover-link" href={`${base}projects/learning-deck/`} aria-label={ja ? 'Learning Deckの詳細を見る' : 'View the Learning Deck project'}><div class="work-cover website-cover learning-deck-cover"><WebsitePreview {...projectScreenshots['learning-deck']} compact alt={learningDeck.imageAlt} /></div><div class="work-title"><h3>{learningDeck.title}</h3><ArrowUpRight size={24} aria-hidden="true" /></div></a><p class="work-type">WEB APP / PERSONAL PROJECT</p><p>{ja ? '直観的なUIと快適なユーザー体験を目指した、Flutter製の単語帳アプリです。' : 'A Flutter flashcard app designed around an intuitive interface and a smooth user experience.'}</p><ul class="work-tags" aria-label={ja ? '使用技術' : 'Technologies used'}><li>Flutter</li><li>Dart</li><li>Firebase Hosting</li></ul><div class="work-actions"><a class="editorial-link compact" href={`${base}projects/learning-deck/`}><span>VIEW PROJECT</span><ArrowRight size={20} aria-hidden="true" /></a><a class="editorial-link compact" href={projectWebsites['learning-deck']} target="_blank" rel="noopener noreferrer" aria-label={ja ? 'Learning Deckを開く（新しいタブ）' : 'Open Learning Deck (opens in a new tab)'}><span>{ja ? 'アプリを開く' : 'OPEN APP'}</span><ExternalLink size={18} aria-hidden="true" /></a></div></article>
-      <article class="work-item"><a class="work-cover-link" href={`${base}projects/discussion-ai/`} aria-label={ja ? 'Mind Canvasの詳細を見る' : 'View the Mind Canvas project'}><div class="work-cover ai-cover"><img src="/images/discussion-ai.webp" alt={ja ? '意見間の関係と賛成度を可視化する、チーム制作のAIツールの実画面' : 'The team’s AI prototype, visualizing relationships between opinions and levels of agreement.'} width="1800" height="997" loading="lazy" /></div><div class="work-title"><h3>{ja ? 'Mind Canvas — 議論を支援するAI議事録ツール' : 'Mind Canvas — an AI note-taking tool for discussions'}</h3><ArrowUpRight size={24} aria-hidden="true" /></div></a><p class="work-type">HACKATHON / TEAM PROJECT</p><p>{ja ? 'マインドマップによる発言の「見える化」。Microsoft様主催のハッカソンでの作品です。' : 'Visualizing discussion contributions with mind maps. Built during a hackathon hosted by Microsoft.'}</p><ul class="work-tags" aria-label={ja ? '技術と担当' : 'Tools and contribution'}><li>React</li><li>Azure APIs</li><li>{ja ? 'フロントエンド' : 'Frontend'}</li></ul><a class="editorial-link compact" href={`${base}projects/discussion-ai/`}><span>VIEW PROJECT</span><ArrowRight size={20} aria-hidden="true" /></a></article>
-      <article class="work-item"><a class="work-cover-link" href={`${base}projects/allergy-ux/`} aria-label={ja ? 'アレルギーのある人のためのUI/UXの詳細を見る' : 'View the allergy UI/UX project'}><div class="work-cover website-cover"><WebsitePreview compact alt={ja ? 'T BOXカフェテリアの実画面。アレルゲン選択のUIと食堂メニュー。' : 'Actual T BOX cafeteria website with allergen-selection controls and menu photos.'} /></div><div class="work-title"><h3>{ja ? 'アレルギーのある人のためのUI/UX' : 'Designing for people with allergies'}</h3><ArrowUpRight size={24} aria-hidden="true" /></div></a><p class="work-type">UI・UX / UNIVERSITY COURSEWORK</p><p>{ja ? '「学食をすべての人に」をテーマに作成したWebサイトです。作成チームのリーダーを務めました。' : 'A website built around the idea of a university cafeteria for everyone. I led the development team.'}</p><ul class="work-tags" aria-label={ja ? '取り組みと担当' : 'Focus and contribution'}><li>{ja ? 'ユーザー調査' : 'User research'}</li><li>UI・UX</li><li>{ja ? 'リーダーシップ' : 'Team lead'}</li></ul><div class="work-actions"><a class="editorial-link compact" href={`${base}projects/allergy-ux/`}><span>VIEW PROJECT</span><ArrowRight size={20} aria-hidden="true" /></a><a class="editorial-link compact" href={projectWebsites['allergy-ux']} target="_blank" rel="noopener noreferrer" aria-label={ja ? '作品サイトを開く（新しいタブ）' : 'Visit the project website (opens in a new tab)'}><span>{ja ? 'サイトを開く' : 'VISIT WEBSITE'}</span><ExternalLink size={18} aria-hidden="true" /></a></div></article>
-      <article class="work-item">
-        <a class="work-cover-link" href={`${base}projects/portfolio/`} aria-label={ja ? 'Sota Hirose — Portfolioの詳細を見る' : 'View the Sota Hirose — Portfolio project'}>
-          <div class="work-cover website-cover portfolio-cover"><WebsitePreview {...projectScreenshots.portfolio} compact alt={portfolio.imageAlt} /></div>
-          <div class="work-title"><h3>{portfolio.title}</h3><ArrowUpRight size={24} aria-hidden="true" /></div>
-        </a>
-        <p class="work-type">WEB DESIGN / PERSONAL PROJECT</p>
-        <p>{ja ? '私の経歴が簡潔に伝わるように、デザインにこだわって作成したサイトです。' : 'Built with Astro and TypeScript, with considered spacing and typography for a readable layout on desktop and mobile.'}</p>
-        <ul class="work-tags" aria-label={ja ? '使用技術と取り組み' : 'Technologies and focus'}><li>Astro</li><li>TypeScript</li><li>{ja ? 'レスポンシブデザイン' : 'Responsive design'}</li></ul>
-        <a class="editorial-link compact" href={`${base}projects/portfolio/`}><span>VIEW PROJECT</span><ArrowRight size={20} aria-hidden="true" /></a>
-      </article>
-    </div>
-  </div></section>
-
-  <section class="section container" id="experience" aria-labelledby="experience-heading"><div class="editorial-heading"><h2 id="experience-heading">EXPERIENCE</h2><p>{ja ? '教室の外でも、学びを広げる' : 'Learning beyond the classroom'}<span>03</span></p></div>
-    <div class="experience-grid"><div class="experience-photos">
-      <figure class="experience-photo nus-figure"><img src="/images/nus-campus.webp" alt={ja ? 'シンガポール国立大学の構内にある、木々に囲まれた「#NUS」のモニュメント' : 'The #NUS sign surrounded by greenery on the campus of the National University of Singapore.'} width="1000" height="1332" loading="lazy" /><figcaption>NUS, Singapore<GraduationCap size={18} aria-hidden="true" /></figcaption></figure>
-      <figure class="experience-photo brisbane-figure"><img src="/images/brisbane.webp" alt={ja ? '短期留学で訪れたオーストラリア・ブリスベンの夜景' : 'Brisbane at night, during my short-term study abroad in Australia.'} width="1000" height="1332" loading="lazy" /><figcaption>Brisbane, Australia<Globe size={18} aria-hidden="true" /></figcaption></figure>
-    </div><div class="experience-stories">
-    <article class="experience-story"><GraduationCap size={24} aria-hidden="true" /><div><p class="work-type">CLASSES AT NUS</p><h3>{ja ? 'シンガポール国立大学での授業参加' : 'Learning at the National University of Singapore'}</h3><p>{ja ? 'シンガポール国立大学（NUS）で、金融工学と人工知能に関する授業を聴講させていただきました。将来の学習や海外進学について考えさせられるとても有意義な講義でした。' : 'I audited classes in financial engineering and artificial intelligence at the National University of Singapore (NUS). The lectures gave me a valuable opportunity to reflect on my future studies and opportunities for further education abroad.'}</p></div></article>
-    <article class="experience-story"><Globe size={24} aria-hidden="true" /><div><p class="work-type">INTERNATIONAL EXPERIENCE</p><h3>{ja ? '留学から、次の挑戦へ' : 'Taking learning across borders'}</h3><p>{ja ? 'ブリスベンでのクイーンズランド大学にて留学を経験。帰国後は、体験談の発表や体験記の執筆、留学を検討する学生への情報共有を通じて、経験を次の人につなげています。' : 'I studied abroad at the University of Queensland in Brisbane. Since returning to Japan, I’ve been sharing my experiences through presentations, written accounts, and information for students considering study abroad.'}</p><p class="inline-note">{ja ? '実用英語技能検定 準1級 / 2024年3月' : 'EIKEN Grade Pre-1 · March 2024'}</p></div></article>
-    <article class="experience-story"><Users size={24} aria-hidden="true" /><div><p class="work-type">COMMUNITY</p><h3>{ja ? 'スカッシュを通じたつながりづくり' : 'Building connections through squash'}</h3><p>{ja ? '神戸大学でスカッシュの学生団体を仲間と立ち上げ、主務及び広報を担当。活動では大会に出場したり、毎週の他大学の学生も交えた練習会に参加し、スポーツを通じて体力だけでなく社会性も培っています。' : 'I co-founded a student squash group at Kobe University and handle its administration and publicity. I compete in tournaments and take part in weekly practice sessions with students from other universities, developing both physical fitness and social skills through sport.'}</p></div></article>
-    <article class="experience-story"><BookOpen size={24} aria-hidden="true" /><div><p class="work-type">SCHOLARSHIP</p><h3>{ja ? 'Z会奨学生 第6期生' : 'Z-kai Scholarship · 6th cohort'}</h3><p>{ja ? <>社会を本気で変えたい学生が集う、Z会奨学金の第6期奨学生に採用されています。制度の詳細は<a href="https://www.zkai.co.jp/home/scholarship/">こちら</a>をご覧ください。</> : <>I was selected for the sixth cohort of the Z-kai Scholarship, which brings together students committed to changing society. Learn more about <a href="https://www.zkai.co.jp/home/scholarship/">the scholarship program</a>.</>}</p></div></article></div></div>
-  </section>
-
-  <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+  <section class="contact-section" id="contact" data-tone="ink" aria-labelledby="contact-heading">
+    <div class="contact-mark" aria-hidden="true"><PersonalMark bold /></div>
     <div class="container">
-      <div class="contact-topline"><p>CONTACT</p><span>04</span></div>
-      <div class="contact-grid">
-        <div>
-          <div class="contact-heading-row">
-            <h2 id="contact-heading">LET’S<br />CONNECT<span>.</span></h2>
-            <a class="contact-linkedin-mobile" href="https://www.linkedin.com/in/sotahirose/" target="_blank" rel="noopener noreferrer" aria-label={ja ? 'LinkedInで廣瀬颯太のプロフィールを見る（新しいタブ）' : 'View Sota Hirose’s LinkedIn profile (opens in a new tab)'}>
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5" /><path d="M7 10v7M7 7v.01M11 17v-7m0 3c0-4 6-4 6 0v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </a>
-          </div>
-          <p>{ja ? 'プロジェクトや学びの機会について、お気軽にご連絡ください。' : 'Feel free to get in touch about projects or learning opportunities.'}</p>
-        </div>
-        <div class="contact-actions">
-          <p class="contact-label">{ja ? 'ご連絡はこちらから' : 'DROP ME A LINE'}</p>
-          <a class="email-link" href="mailto:tarorian753@gmail.com"><span>tarorian753@gmail.com</span><ArrowUpRight size={28} aria-hidden="true" /></a>
-          <button class="copy-email" type="button" data-copy-email="tarorian753@gmail.com" data-success={ja ? 'メールアドレスをコピーしました' : 'Email address copied'} data-failure={ja ? 'コピーできませんでした。上のアドレスを選択してコピーしてください。' : 'Could not copy. Please select and copy the address above.'}><Copy size={18} aria-hidden="true" />{ja ? 'アドレスをコピー' : 'Copy email address'}</button>
-          <p class="copy-status" role="status" aria-live="polite"></p>
-          <div class="contact-secondary-links">
-            <a class="contact-linkedin" href="https://www.linkedin.com/in/sotahirose/" target="_blank" rel="noopener noreferrer" aria-label={ja ? 'LinkedInで廣瀬颯太のプロフィールを見る（新しいタブ）' : 'View Sota Hirose’s LinkedIn profile (opens in a new tab)'}>
-              <svg class="contact-linkedin-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5" /><path d="M7 10v7M7 7v.01M11 17v-7m0 3c0-4 6-4 6 0v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>LinkedIn</span>
-              <ArrowUpRight class="contact-linkedin-arrow" size={18} aria-hidden="true" />
-            </a>
-            <a class="contact-cv" href={`${base}cv/`}>CURRICULUM VITAE<ArrowUpRight size={18} aria-hidden="true" /></a>
-          </div>
+      <p class="contact-kicker"><span>Contact</span>{ja ? '連絡先' : 'Get in touch'}</p>
+      <h2 id="contact-heading" class="contact-title">Let’s connect<span>.</span></h2>
+      <p class="contact-lead">{ja ? 'プロジェクトや学びの機会について、お気軽にご連絡ください。' : 'Feel free to get in touch about projects or learning opportunities.'}</p>
+      <div class="contact-actions">
+        <a class="email-link" href="mailto:tarorian753@gmail.com"><span>tarorian753@gmail.com</span><ArrowUpRight size={26} aria-hidden="true" /></a>
+        <button class="copy-email" type="button" data-copy-email="tarorian753@gmail.com" data-success={ja ? 'メールアドレスをコピーしました' : 'Email address copied'} data-failure={ja ? 'コピーできませんでした。上のアドレスを選択してコピーしてください。' : 'Could not copy. Please select and copy the address above.'}><Copy size={18} aria-hidden="true" />{ja ? 'アドレスをコピー' : 'Copy email address'}</button>
+        <p class="copy-status" role="status" aria-live="polite"></p>
+        <div class="contact-secondary-links">
+          <a class="btn btn-light contact-linkedin" href="https://www.linkedin.com/in/sotahirose/" target="_blank" rel="noopener noreferrer" aria-label={linkedInLabel}>
+            <svg class="contact-linkedin-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5" /><path d="M7 10v7M7 7v.01M11 17v-7m0 3c0-4 6-4 6 0v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span>LinkedIn</span>
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+          <a class="btn btn-light contact-cv" href={`${base}cv/`}><span>Curriculum vitae</span><ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
       </div>
     </div>
@@ -123,7 +194,7 @@ const skills = ja ? [
   <script>
     document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach(button => {
       button.addEventListener('click', async () => {
-        const status = button.parentElement?.querySelector('.copy-status');
+        const status = button.closest('.contact-actions')?.querySelector('.copy-status');
         try {
           await navigator.clipboard.writeText(button.dataset.copyEmail || '');
           if (status) status.textContent = button.dataset.success || '';

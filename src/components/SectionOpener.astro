@@ -1,0 +1,8 @@
+---
+interface Props { no: string; title: string; label: string; id: string }
+const { no, title, label, id } = Astro.props;
+---
+<header class="sec-head">
+  <h2 class="sec-title" id={id} data-reveal="rise"><span>{title}</span></h2>
+  <p class="sec-label"><span>{label}</span><span aria-hidden="true">{no}</span></p>
+</header>

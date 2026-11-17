@@ -1,10 +1,12 @@
 ---
-interface Props { class?: string }
-const { class: className } = Astro.props;
+/* The original SH linework. `bold` thickens the same strokes for large, graphic use. */
+interface Props { class?: string; bold?: boolean }
+const { class: className, bold = false } = Astro.props;
+const stroke = bold ? 40 : 17;
 ---
 <svg class={className} viewBox="0 0 640 460" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-  <path d="M274 122C236 87 153 89 121 128C77 181 147 202 198 222C254 244 282 276 240 318C207 350 132 352 91 319" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M375 105L351 349M532 105L508 347M365 224C416 217 467 216 519 223" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="mark-underline" d="M157 397C264 376 416 376 527 391" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-  <circle cx="565" cy="350" r="8" fill="currentColor" />
+  <path d="M274 122C236 87 153 89 121 128C77 181 147 202 198 222C254 244 282 276 240 318C207 350 132 352 91 319" stroke="currentColor" stroke-width={stroke} stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M375 105L351 349M532 105L508 347M365 224C416 217 467 216 519 223" stroke="currentColor" stroke-width={stroke} stroke-linecap="round" stroke-linejoin="round" />
+  <path class="mark-underline" d="M157 397C264 376 416 376 527 391" stroke="currentColor" stroke-width={bold ? 11 : 3} stroke-linecap="round" />
+  <circle class="mark-dot" cx="565" cy="350" r={bold ? 19 : 8} fill="currentColor" />
 </svg>

@@ -1,9 +1,9 @@
 ---
 import { Globe } from '@lucide/astro';
-interface Props { alt: string; compact?: boolean; eager?: boolean; src?: string; host?: string; width?: number; height?: number }
-const { alt, compact = false, eager = false, src = '/images/t-box-desktop.webp', host = 't-box.f5.si', width = 1348, height = 926 } = Astro.props;
+interface Props { alt: string; compact?: boolean; eager?: boolean; src?: string; host?: string; width?: number; height?: number; transitionName?: string }
+const { alt, compact = false, eager = false, src = '/images/t-box-desktop.webp', host = 't-box.f5.si', width = 1348, height = 926, transitionName } = Astro.props;
 ---
-<div class:list={{ 'website-preview': true, 'website-preview-compact': compact }}>
+<div class:list={{ 'website-preview': true, 'website-preview-compact': compact }} style={transitionName ? `view-transition-name:${transitionName}` : undefined}>
   <div class="website-preview-bar" aria-hidden="true"><span class="preview-dots"><i></i><i></i><i></i></span><span class="preview-address"><Globe size={14} /><span>{host}</span></span><span class="preview-spacer"></span></div>
   <img src={src} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
 </div>

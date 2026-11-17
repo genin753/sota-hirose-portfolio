@@ -91,15 +91,16 @@ function luminance(hex) {
   return linear[0] * .2126 + linear[1] * .7152 + linear[2] * .0722;
 }
 const pairs = [
-  ['Body on paper', '#303934', '#f7f8f6'],
-  ['Secondary text on paper', '#596760', '#f7f8f6'],
-  ['Text link', '#0017c1', '#f7f8f6'],
-  ['Visited link', '#884898', '#f7f8f6'],
-  ['Project visual text', '#1e3a2e', '#dce4d8'],
-  ['Primary button', '#ffffff', '#304f40'],
-  ['Secondary text on work section', '#596760', '#eef1ec'],
-  ['Contact heading and links', '#f7f8f6', '#243d31'],
-  ['Contact secondary text', '#dce5d8', '#243d31'],
+  ['Body on paper', '#262521', '#f7f7f3'],
+  ['Secondary text on paper', '#62615a', '#f7f7f3'],
+  ['Text link', '#0017c1', '#f7f7f3'],
+  ['Visited link', '#884898', '#f7f7f3'],
+  ['Body on white tiles', '#262521', '#ffffff'],
+  ['Secondary text on white', '#62615a', '#ffffff'],
+  ['Text on the lime accent', '#111110', '#c8f560'],
+  ['Primary button', '#f7f7f3', '#111110'],
+  ['Secondary text on dark sections', '#b4b3ab', '#111110'],
+  ['Accent labels on dark sections', '#ff5b24', '#111110'],
 ];
 const ratios = pairs.map(([name, fg, bg]) => {
   const a = luminance(fg), b = luminance(bg);
