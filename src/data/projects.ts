@@ -1,15 +1,33 @@
 export type Language = 'en' | 'ja';
-export const projectSlugs = ['learning-deck', 'discussion-ai', 'allergy-ux', 'portfolio'] as const;
+export const projectSlugs = ['learning-deck', 'tsuzutore', 'discussion-ai', 'allergy-ux', 'portfolio'] as const;
 export type ProjectSlug = typeof projectSlugs[number];
 export const projectWebsites: Record<ProjectSlug, string | null> = {
   'learning-deck': 'https://learning-deck-4298692b.web.app/',
+  'tsuzutore': null,
   'discussion-ai': null,
   'allergy-ux': 'https://t-box.f5.si/',
   'portfolio': null,
 };
 
-export const projectScreenshots: Record<ProjectSlug, { src: string; width: number; height: number; host?: string }> = {
+/* Public source code, linked when a project has no website to visit. */
+export const projectSources: Record<ProjectSlug, string | null> = {
+  'learning-deck': null,
+  'tsuzutore': 'https://github.com/genin753/tsuzutore-android',
+  'discussion-ai': null,
+  'allergy-ux': null,
+  'portfolio': null,
+};
+
+/* A website screenshot is framed as a browser window; a mobile app lists its screens, which are shown side by side. */
+type WebsiteScreenshot = { src: string; width: number; height: number; host?: string };
+type AppScreen = { src: string; width: number; height: number };
+export const projectScreenshots: Record<ProjectSlug, WebsiteScreenshot | AppScreen[]> = {
   'learning-deck': { src: '/images/learning-deck.png', width: 1438, height: 788, host: 'learning-deck-4298692b.web.app' },
+  'tsuzutore': [
+    { src: '/images/tsuzutore-home.webp', width: 824, height: 1784 },
+    { src: '/images/tsuzutore-timer-work.webp', width: 824, height: 1784 },
+    { src: '/images/tsuzutore-timer-rest.webp', width: 824, height: 1784 },
+  ],
   'discussion-ai': { src: '/images/discussion-ai.webp', width: 1800, height: 997, host: 'Mind Canvas' },
   'allergy-ux': { src: '/images/t-box-desktop.webp', width: 1348, height: 926, host: 't-box.f5.si' },
   'portfolio': { src: '/images/portfolio-desktop.webp', width: 1440, height: 900, host: 'Sota Hirose — Portfolio' },
@@ -19,6 +37,7 @@ export const projectScreenshots: Record<ProjectSlug, { src: string; width: numbe
 /* Flat colour block shown behind each project's screenshot. */
 export const projectAccents: Record<ProjectSlug, string> = {
   'learning-deck': '#a995ff',
+  'tsuzutore': '#d4ff3a',
   'discussion-ai': '#ff5b24',
   'allergy-ux': '#ffd23f',
   'portfolio': '#a0d8ef',
@@ -106,6 +125,102 @@ export const projects = {
       learningTitle: '繰り返し使う場面を考えてつくる',
       learning: 'Flutterでの画面構成を学びながら、日々の学習で繰り返し使う体験を考える制作に取り組みました。友人との会話から生まれた不満を出発点に、UIの設計、復習アルゴリズムの実装、そして動作するアプリの公開までを一つにつなげる経験になりました。',
       outcome: '広告のないシンプルなUIに、FSRSによる復習スケジュール、確認テスト、学習状況の表示をまとめ、ブラウザで利用できる学習アプリとして公開しています。',
+      teamCaption: '',
+    },
+  },
+  'tsuzutore': {
+    en: {
+      title: 'Tsuzutore — an Android app for keeping up home workouts',
+      category: 'Android app / Personal project',
+      intro: 'An Android app built with Kotlin that brings a workout and rest timer, routines, and a training log together to help people make home strength training a habit.',
+      role: 'Planning, UI design & Android development',
+      context: 'Personal fitness-app project',
+      tools: 'Kotlin, Jetpack Compose, Room, DataStore',
+      deliverable: 'Android app & source code on GitHub',
+      imageAlt: 'Three Tsuzutore screens on black backgrounds: the home screen headed “KEEP GOING” with today’s progress, the workout timer showing the time remaining in large yellow-green numbers, and the rest timer in light blue.',
+      caption: 'From left: the home screen, the workout timer, and the rest timer. The interface is in Japanese.',
+      problemTitle: 'Starting from my own struggle to keep training',
+      problem: 'The idea came from my own experience of not being able to keep up my training. Even when I started, my motivation faded and I would stop partway through. So I decided to build a training-assist app that lifts people’s motivation every time they use it and makes them want to keep going. The name Tsuzutore combines tsuzukeru, Japanese for “to keep going,” with “training.”',
+      contributionTitle: 'What I built',
+      contributionLead: '',
+      contributions: [
+        { title: 'An app built with Kotlin and Jetpack Compose', text: 'I used Kotlin and Jetpack Compose to build the home, routine, calendar, history, settings, and timer screens. Workout records are stored with Room and settings and schedules with DataStore, so the app runs entirely on the phone without a server.' },
+        { title: 'A timer that keeps going with the screen off', text: 'The timer runs as a foreground service, so the countdown and its sound, vibration, and voice cues continue when the screen is off or another app is open. Time remaining is calculated from elapsed time rather than the device clock, so changing the clock does not throw it off.' },
+        { title: 'Testing, and a PC version for checking screens', text: 'More than 100 unit tests check behavior such as timer state changes and saving records. I also set up a PC debug version that uses the same screen code as the app, so screens can be checked without connecting a phone.' },
+      ],
+      solutionTitle: 'Logging without typing, and a timer you can read at a glance',
+      approaches: [
+        {
+          title: 'No typing needed to keep a record',
+          paragraphs: [
+            'Logging every set is one of the things that makes training hard to keep up. In Tsuzutore, a set of a rep-based exercise is recorded with a single tap on “Set complete.” There is no need to enter reps or weight each time; the number of reps can be added only when you want to keep it.',
+            'There is no account, no ads, and no in-app purchases, and a full-body routine is ready to start right after installation. For the first week, a “first-week mode” sets every exercise to two sets, so the habit can start without overdoing it.',
+          ],
+        },
+        {
+          title: 'A timer you can read from a distance',
+          paragraphs: [
+            'So that the time remaining can be read at a glance during training, it is shown in large numbers that fill the width of the screen. The numbers are yellow-green during exercise and light blue during rest, and turn orange for the final three seconds, so the current state is clear from the color as well.',
+            'To make training feel energizing, the design builds on the dark theme of Google’s Material Design 3, combining a black background, vivid accent colors, and large numbers. The app always uses a dark display, so it is not glaring during evening workouts. Each digit sits in a box of the same width, so the numbers do not shift from side to side as they change.',
+          ],
+        },
+        {
+          title: 'Making progress visible',
+          paragraphs: [
+            'The home screen shows a ring with today’s progress and the days trained this week. Sessions can be planned on a calendar, with optional notifications on scheduled days, making it easier to decide when to train next.',
+          ],
+        },
+      ],
+      learningTitle: 'Not stopping once it works',
+      learning: 'Because the project began with my own struggle to keep training, I kept improving the app after the first version was finished. I fixed the problems found in a review one by one, such as notification permissions, correcting records, and cues cutting out when the screen turned off, and redesigned the app twice. Through this, I learned that an app is not finished when it works: it keeps improving so that the people who use it want to keep going.',
+      outcome: 'Tsuzutore is complete as an Android app with a timer, routines, a calendar, history, reminders, and backups, and its source code is public on GitHub.',
+      teamCaption: '',
+    },
+    ja: {
+      title: 'つづトレ — 自宅での筋トレを「続ける」ためのAndroid向けアプリ',
+      category: 'Android向けアプリ / 自主制作',
+      intro: '運動と休憩のタイマー、メニュー、記録を一つにまとめ、自宅での筋トレを習慣にすることを目指した、Kotlin製のAndroidアプリ。',
+      role: '企画・UIデザイン・Android開発',
+      context: '筋トレアプリの自主制作',
+      tools: 'Kotlin, Jetpack Compose, Room, DataStore',
+      deliverable: 'Androidアプリ・GitHubで公開中のソースコード',
+      imageAlt: 'つづトレの3つの画面。黒い背景に、「KEEP GOING」の見出しと今日の進み具合を表示するホーム、残り時間を黄緑の大きな数字で表示する運動中のタイマー、水色の数字で表示する休憩中のタイマーが並んでいる。',
+      caption: '左からホーム、運動中のタイマー、休憩中のタイマー。',
+      problemTitle: 'トレーニングが続かなかった、自分の経験から',
+      problem: 'きっかけは、私自身がトレーニングを続けられなかった経験です。始めてもやる気が長続きせず、途中でやめてしまうことがありました。そこで、使うたびにモチベーションが上がり、自然と続けたくなるようなトレーニング補助アプリをつくろうと考えました。アプリ名の「つづトレ」は、「続ける」と「トレーニング」を組み合わせたものです。',
+      contributionTitle: '制作で取り組んだこと',
+      contributionLead: '',
+      contributions: [
+        { title: 'Kotlin・Jetpack Composeによるアプリ制作', text: 'KotlinとJetpack Composeを用いて、ホーム、メニュー、カレンダー、記録、設定、タイマーの画面を制作しました。記録はRoom、設定と予定はDataStoreに保存し、サーバーを使わずスマホの中だけで動くようにしています。' },
+        { title: '画面を消しても止まらないタイマー', text: 'タイマーはForeground Serviceで動かし、画面を消したりほかのアプリを開いたりしても、残り時間の計測と、音・振動・音声による合図が続くようにしました。残り時間は端末の時刻ではなく経過時間から計算するため、時計を変更してもずれません。' },
+        { title: 'テストとPC版での動作確認', text: 'タイマーの状態の切り替わりや記録の保存などを、100件を超えるユニットテストで確かめています。また、スマホをつながなくても画面を確認できるように、アプリと同じ画面のコードを使うPC版のデバッグ環境も用意しました。' },
+      ],
+      solutionTitle: '入力のいらない記録と、ひと目で読めるタイマー',
+      approaches: [
+        {
+          title: '記録のための入力をなくす',
+          paragraphs: [
+            '筋トレを続けるうえで負担になるのが、セットごとの記録です。つづトレでは、回数で行う種目は「セット完了」を押すだけで記録されます。毎回の回数や負荷を入力する必要はなく、回数を残したいときだけ「回数も記録する」から入力できるようにしました。',
+            'アカウント登録や広告、課金はなく、インストールしてすぐに全身メニューを始められます。最初の1週間は全種目を2セットにする「初週モード」で、無理なく習慣づけられるようにしています。',
+          ],
+        },
+        {
+          title: '少し離れても読めるタイマー',
+          paragraphs: [
+            'トレーニング中でも残り時間がひと目で分かるように、画面の幅いっぱいの大きな数字で表示しました。数字の色は運動中が黄緑、休憩中が水色で、残り3秒になるとオレンジに変わるため、今の状態を色でも判断できます。',
+            'デザインは、トレーニングの気分が上がるように、GoogleのMaterial Design 3のダークテーマを土台にして、黒い背景と鮮やかな差し色、大きな数字を組み合わせました。常にダーク表示にして、夜のトレーニングでもまぶしくならないようにしています。また、数字が切り替わるたびに左右に揺れないよう、1桁ずつ同じ幅の枠に入れて表示しています。',
+          ],
+        },
+        {
+          title: '続けた日を目に見える形に',
+          paragraphs: [
+            'ホームには、今日のメニューの進み具合を示すリングと、今週トレーニングした日を表示しています。カレンダーで予定を立て、予定日に通知を受け取ることもできるため、次にいつトレーニングするかを決めやすくしました。',
+          ],
+        },
+      ],
+      learningTitle: 'つくって終わりにしない',
+      learning: '自分が続けられなかった経験から始まった制作だったため、最初の版が完成した後も改善を続けました。見直しで見つかった問題（通知の許可、記録の修正、画面を消したときに合図が途切れることなど）を一つずつ直し、デザインも2回つくり直しています。その中で、アプリは動いたら完成ではなく、使う人が続けたくなるように改善を重ねていくものだと学びました。',
+      outcome: 'タイマー、メニュー、カレンダー、記録、リマインド、バックアップの機能を備えたAndroidアプリとして完成させ、ソースコードをGitHubで公開しています。',
       teamCaption: '',
     },
   },

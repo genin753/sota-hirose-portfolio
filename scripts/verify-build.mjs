@@ -29,7 +29,7 @@ for (const file of files.filter(file => file.endsWith('.html'))) {
   assert.doesNotMatch(html, /(?:0[789]0-\d{4}-\d{4}|TODO|lorem ipsum)/i, `Private data or placeholder: ${route}`);
   pages.set(route, { html, ids: new Set(ids) });
 }
-const portfolioPaths = ['/', '/cv/', '/projects/learning-deck/', '/projects/discussion-ai/', '/projects/allergy-ux/', '/projects/portfolio/'];
+const portfolioPaths = ['/', '/cv/', '/projects/learning-deck/', '/projects/tsuzutore/', '/projects/discussion-ai/', '/projects/allergy-ux/', '/projects/portfolio/'];
 const expectedRoutes = portfolioPaths.flatMap(route => [route, `/en${route}`, `/ja${route}`]);
 assert.deepEqual([...pages.keys()].sort(), [...expectedRoutes, '/404.html'].sort(), 'Expected localized portfolio pages plus a 404 page');
 function attributes(tag) {

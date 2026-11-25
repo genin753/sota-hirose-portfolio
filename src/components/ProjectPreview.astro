@@ -1,0 +1,12 @@
+---
+/* A website is framed as a browser window; a mobile app shows its screens side by side on a panel. */
+import WebsitePreview from './WebsitePreview.astro';
+import { projectScreenshots, type ProjectSlug } from '../data/projects';
+interface Props { slug: ProjectSlug; alt: string; compact?: boolean; eager?: boolean }
+const { slug, alt, compact = false, eager = false } = Astro.props;
+const shot = projectScreenshots[slug];
+const transitionName = `shot-${slug}`;
+---
+{Array.isArray(shot)
+  ? <div class="app-preview" role="img" aria-label={alt} style={`view-transition-name:${transitionName}`}>{shot.map(screen => <img src={screen.src} alt="" width={screen.width} height={screen.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />)}</div>
+  : <WebsitePreview {...shot} alt={alt} compact={compact} eager={eager} transitionName={transitionName} />}

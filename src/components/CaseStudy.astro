@@ -1,16 +1,21 @@
 ---
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from '@lucide/astro';
 import Layout from '../layouts/Layout.astro';
-import WebsitePreview from './WebsitePreview.astro';
-import { projects, projectSlugs, projectWebsites, projectScreenshots, projectAccents, type Language, type ProjectSlug } from '../data/projects';
+import ProjectPreview from './ProjectPreview.astro';
+import { projects, projectSlugs, projectWebsites, projectSources, projectAccents, type Language, type ProjectSlug } from '../data/projects';
 interface Props { lang: Language; slug: ProjectSlug }
 const { lang, slug } = Astro.props;
 const ja = lang === 'ja';
 const base = ja ? '/' : '/en/';
 const project = projects[slug][lang];
 const website = projectWebsites[slug];
-const websiteHost = website ? new URL(website).host : '';
-const screenshot = projectScreenshots[slug];
+const source = projectSources[slug];
+/* The project's website, or its public source code when it has no website. */
+const link = website
+  ? { href: website, text: new URL(website).host, label: ja ? '作品サイトを開く' : 'Visit the website', aria: ja ? '作品サイトを開く（新しいタブ）' : 'Visit the project website (opens in a new tab)' }
+  : source
+    ? { href: source, text: source.replace(/^https:\/\//, ''), label: ja ? 'GitHubでソースを見る' : 'View the source on GitHub', aria: ja ? 'ソースコードをGitHubで見る（新しいタブ）' : 'View the source code on GitHub (opens in a new tab)' }
+    : null;
 const ai = slug === 'discussion-ai';
 const position = projectSlugs.indexOf(slug);
 const nextSlug = projectSlugs[(position + 1) % projectSlugs.length];
@@ -35,12 +40,12 @@ const sections = [
       <p class="eyebrow"><span aria-hidden="true">0{position + 1}</span>{project.category}</p>
       <h1>{project.title}</h1>
       <p class="case-intro">{project.intro}</p>
-      {website && <div class="case-website-link"><a class="button primary" href={website} target="_blank" rel="noopener noreferrer" aria-label={ja ? '作品サイトを開く（新しいタブ）' : 'Visit the project website (opens in a new tab)'}>{ja ? '作品サイトを開く' : 'Visit the website'}<ExternalLink size={20} aria-hidden="true" /></a><a href={website} target="_blank" rel="noopener noreferrer" aria-label={ja ? `${websiteHost}を開く（新しいタブ）` : `Open ${websiteHost} in a new tab`}>{websiteHost}</a></div>}
+      {link && <div class="case-website-link"><a class="button primary" href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.aria}>{link.label}<ExternalLink size={20} aria-hidden="true" /></a><a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={ja ? `${link.text}を開く（新しいタブ）` : `Open ${link.text} in a new tab`}>{link.text}</a></div>}
       <dl class="case-facts">{facts.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>
     </div>
     <div class="container">
       <figure class="case-main-figure website-case-figure">
-        <div class="case-visual"><span class="case-block" aria-hidden="true"></span><WebsitePreview {...screenshot} alt={project.imageAlt} eager transitionName={`shot-${slug}`} /></div>
+        <div class="case-visual"><span class="case-block" aria-hidden="true"></span><ProjectPreview slug={slug} alt={project.imageAlt} eager /></div>
         <figcaption>{project.caption}</figcaption>
       </figure>
     </div>
