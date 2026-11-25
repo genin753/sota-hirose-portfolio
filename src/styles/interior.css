@@ -141,10 +141,11 @@
   .cv-document h3 { font-size: 11pt; }
   .cv-document section + section { margin-top: 18px; }
   .cv-entry { margin-block: 14px; }
-  .cv-entry > span,.cv-subtitle,.cv-project-link { font-size: 9pt; }
+  .cv-entry > span,.cv-subtitle { font-size: 9pt; }
   .cv-entry ul,.cv-activities { margin-top: 6px; }
   .cv-entry li + li,.cv-activities li + li { margin-top: 4px; }
-  .cv-project-link { min-height: 0; }
+  /* Links to the project pages can't be followed on paper, so they are left out of the printout. */
+  .cv-project-link { display: none; }
   .cv-skills > div { padding-block: 6px; grid-template-columns: 220px 1fr; gap: 16px; }
   .cv-entry,.cv-skills > div,.cv-heading { break-inside: avoid; }
   .cv-document h2,.cv-document h3 { break-after: avoid; }
