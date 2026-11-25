@@ -2,7 +2,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from '@lucide/astro';
 import Layout from '../layouts/Layout.astro';
 import ProjectPreview from './ProjectPreview.astro';
-import { projects, projectSlugs, projectWebsites, projectSources, projectAccents, type Language, type ProjectSlug } from '../data/projects';
+import { projects, projectSlugs, projectWebsites, projectSources, projectAccents, contributionLabels, type Language, type ProjectSlug } from '../data/projects';
 interface Props { lang: Language; slug: ProjectSlug }
 const { lang, slug } = Astro.props;
 const ja = lang === 'ja';
@@ -28,7 +28,7 @@ const facts = [
 ];
 const sections = [
   { id: 'challenge', label: ja ? '制作の背景' : 'Background & purpose' },
-  { id: 'contribution', label: ja ? '自分の担当' : 'My role' },
+  { id: 'contribution', label: contributionLabels[slug]?.[lang] ?? (ja ? '自分の担当' : 'My role') },
   { id: 'approach', label: ja ? '工夫したこと' : 'Design decisions' },
   { id: 'learning', label: ja ? '成果と学び' : 'Outcome & learning' },
 ];

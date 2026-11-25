@@ -18,6 +18,11 @@ export const projectSources: Record<ProjectSlug, string | null> = {
   'portfolio': null,
 };
 
+/* The second case-study section is titled 自分の担当 / My role, which fits team work; a solo project can name it differently. */
+export const contributionLabels: Partial<Record<ProjectSlug, Record<Language, string>>> = {
+  'tsuzutore': { ja: '個人開発で取り組んだこと', en: 'Solo development' },
+};
+
 /* A website screenshot is framed as a browser window; a mobile app lists its screens, which are shown side by side. */
 type WebsiteScreenshot = { src: string; width: number; height: number; host?: string };
 type AppScreen = { src: string; width: number; height: number };
@@ -141,8 +146,8 @@ export const projects = {
       caption: 'From left: the home screen, the workout timer, and the rest timer. The interface is in Japanese.',
       problemTitle: 'Starting from my own struggle to keep training',
       problem: 'The idea came from my own experience of not being able to keep up my training. Even when I started, my motivation faded and I would stop partway through. So I decided to build a training-assist app that lifts people’s motivation every time they use it and makes them want to keep going. The name Tsuzutore combines tsuzukeru, Japanese for “to keep going,” with “training.”',
-      contributionTitle: 'What I built',
-      contributionLead: '',
+      contributionTitle: 'From the first idea to a working app, on my own',
+      contributionLead: 'I handled everything myself, from planning and design to implementation and testing. These are the areas I focused on most.',
       contributions: [
         { title: 'An app built with Kotlin and Jetpack Compose', text: 'I used Kotlin and Jetpack Compose to build the home, routine, calendar, history, settings, and timer screens. Workout records are stored with Room and settings and schedules with DataStore, so the app runs entirely on the phone without a server.' },
         { title: 'A timer that keeps going with the screen off', text: 'The timer runs as a foreground service, so the countdown and its sound, vibration, and voice cues continue when the screen is off or another app is open. Time remaining is calculated from elapsed time rather than the device clock, so changing the clock does not throw it off.' },
@@ -188,8 +193,8 @@ export const projects = {
       caption: '左からホーム、運動中のタイマー、休憩中のタイマー。',
       problemTitle: 'トレーニングが続かなかった、自分の経験から',
       problem: 'きっかけは、私自身がトレーニングを続けられなかった経験です。始めてもやる気が長続きせず、途中でやめてしまうことがありました。そこで、使うたびにモチベーションが上がり、自然と続けたくなるようなトレーニング補助アプリをつくろうと考えました。アプリ名の「つづトレ」は、「続ける」と「トレーニング」を組み合わせたものです。',
-      contributionTitle: '制作で取り組んだこと',
-      contributionLead: '',
+      contributionTitle: 'アイデアから動くアプリまで、ひとりで',
+      contributionLead: '企画、デザイン、実装、テストまで、すべて自分で担当しました。中でも力を入れたのは、次の3つです。',
       contributions: [
         { title: 'Kotlin・Jetpack Composeによるアプリ制作', text: 'KotlinとJetpack Composeを用いて、ホーム、メニュー、カレンダー、記録、設定、タイマーの画面を制作しました。記録はRoom、設定と予定はDataStoreに保存し、サーバーを使わずスマホの中だけで動くようにしています。' },
         { title: '画面を消しても止まらないタイマー', text: 'タイマーはForeground Serviceで動かし、画面を消したりほかのアプリを開いたりしても、残り時間の計測と、音・振動・音声による合図が続くようにしました。残り時間は端末の時刻ではなく経過時間から計算するため、時計を変更してもずれません。' },
