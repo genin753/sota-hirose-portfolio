@@ -149,5 +149,6 @@
   .cv-skills > div { padding-block: 6px; grid-template-columns: 220px 1fr; gap: 16px; }
   .cv-entry,.cv-skills > div,.cv-heading { break-inside: avoid; }
   .cv-document h2,.cv-document h3 { break-after: avoid; }
-  a,a:visited { color: #000; }
+  /* On paper a link is plain text, so it prints without the underline (e.g. the CV's email address). */
+  a,a:visited { color: #000; text-decoration: none; }
 }
