@@ -21,7 +21,8 @@ const skills = ja ? [
   { stage: 'High school', tech: 'Python', detail: 'I taught myself Python and practiced using it to solve mathematical problems. I’m now expanding into data analysis through Kaggle.' },
   { stage: 'Since starting university', tech: 'React / Azure APIs / Flutter / Kotlin', detail: 'I’m working on an AI prototype with a team, a learning app built with Flutter, and an Android app built with Kotlin. See the Work section below for details.' },
 ];
-type Work = { slug: ProjectSlug; coverAria: string; title: string; type: string; desc: string; alt: string; tagsLabel: string; tags: string[]; site?: { href: string | null; label: string; aria: string } };
+type WorkLink = { href: string | null; label: string; aria: string };
+type Work = { slug: ProjectSlug; coverAria: string; title: string; type: string; desc: string; alt: string; tagsLabel: string; tags: string[]; site?: WorkLink; source?: WorkLink };
 const works: Work[] = [
   {
     slug: 'learning-deck',
@@ -33,6 +34,7 @@ const works: Work[] = [
     tagsLabel: ja ? '使用技術' : 'Technologies used',
     tags: ['Flutter', 'Dart', 'Firebase Hosting'],
     site: { href: projectWebsites['learning-deck'], label: ja ? 'アプリを開く' : 'Open app', aria: ja ? 'Learning Deckを開く（新しいタブ）' : 'Open Learning Deck (opens in a new tab)' },
+    source: { href: projectSources['learning-deck'], label: ja ? 'GitHubで見る' : 'View on GitHub', aria: ja ? 'Learning DeckのソースコードをGitHubで見る（新しいタブ）' : 'View the Learning Deck source code on GitHub (opens in a new tab)' },
   },
   {
     slug: 'tsuzutore',
@@ -54,16 +56,17 @@ const works: Work[] = [
     alt: ja ? '意見間の関係と賛成度を可視化する、チーム制作のAIツールの実画面' : 'The team’s AI prototype, visualizing relationships between opinions and levels of agreement.',
     tagsLabel: ja ? '技術と担当' : 'Tools and contribution',
     tags: ['React', 'Azure APIs', ja ? 'フロントエンド' : 'Frontend'],
+    site: { href: projectSources['discussion-ai'], label: ja ? 'GitHubで見る' : 'View on GitHub', aria: ja ? 'Mind CanvasのソースコードをGitHubで見る（新しいタブ）' : 'View the Mind Canvas source code on GitHub (opens in a new tab)' },
   },
   {
     slug: 'allergy-ux',
     coverAria: ja ? 'アレルギーのある人のためのUI/UXの詳細を見る' : 'View the allergy UI/UX project',
     title: ja ? 'アレルギーのある人のためのUI/UX' : 'Designing for people with allergies',
-    type: 'UI・UX / UNIVERSITY COURSEWORK',
+    type: 'UI/UX / UNIVERSITY COURSEWORK',
     desc: ja ? '「学食をすべての人に」をテーマに作成したWebサイトです。作成チームのリーダーを務めました。' : 'A website built around the idea of a university cafeteria for everyone. I led the development team.',
     alt: ja ? 'T BOXカフェテリアの実画面。アレルゲン選択のUIと食堂メニュー。' : 'Actual T BOX cafeteria website with allergen-selection controls and menu photos.',
     tagsLabel: ja ? '取り組みと担当' : 'Focus and contribution',
-    tags: [ja ? 'ユーザー調査' : 'User research', 'UI・UX', ja ? 'リーダーシップ' : 'Team lead'],
+    tags: [ja ? 'ユーザー調査' : 'User research', ja ? 'UI・UX' : 'UI/UX', ja ? 'リーダーシップ' : 'Team lead'],
     site: { href: projectWebsites['allergy-ux'], label: ja ? 'サイトを開く' : 'Visit website', aria: ja ? '作品サイトを開く（新しいタブ）' : 'Visit the project website (opens in a new tab)' },
   },
   {
@@ -75,6 +78,7 @@ const works: Work[] = [
     alt: portfolio.imageAlt,
     tagsLabel: ja ? '使用技術と取り組み' : 'Technologies and focus',
     tags: ['Astro', 'TypeScript', ja ? 'レスポンシブデザイン' : 'Responsive design'],
+    site: { href: projectSources.portfolio, label: ja ? 'GitHubで見る' : 'View on GitHub', aria: ja ? 'ポートフォリオのソースコードをGitHubで見る（新しいタブ）' : 'View this portfolio’s source code on GitHub (opens in a new tab)' },
   },
 ];
 /* Archived stream of the official match the squash photo comes from. `start` is in seconds: 34 min 41 s into the stream. */
@@ -115,7 +119,7 @@ const gitHubLabel = ja ? 'GitHubで廣瀬颯太のプロフィールを見る（
         </figure>
         <dl class="profile-facts" data-reveal>
           <div><dt>{ja ? '所属' : 'Education'}</dt><dd>{ja ? '神戸大学 システム情報学部' : 'Kobe University · Faculty of System Informatics'}<span>{ja ? 'システム情報学科 / 学部2年' : 'Department of System Informatics · 2nd year'}</span></dd></div>
-          <div><dt>{ja ? '関心' : 'Interests'}</dt><dd>{ja ? 'AI / データ分析 / UI・UX' : 'AI / Data Analysis / UI・UX'}</dd></div>
+          <div><dt>{ja ? '関心' : 'Interests'}</dt><dd>{ja ? 'AI / データ分析 / UI・UX' : 'AI / Data Analysis / UI/UX'}</dd></div>
           <div><dt>{ja ? '所在地' : 'Based in'}</dt><dd>{ja ? '大阪、日本' : 'Osaka, Japan'}</dd></div>
         </dl>
       </div>
@@ -147,6 +151,7 @@ const gitHubLabel = ja ? 'GitHubで廣瀬颯太のプロフィールを見る（
               <div class="work-actions">
                 <a class="btn btn-brand" href={`${base}projects/${work.slug}/`}><span>View project<span class="sr-only">: {work.title}</span></span><ArrowRight size={18} aria-hidden="true" /></a>
                 {work.site?.href && <a class="btn btn-light" href={work.site.href} target="_blank" rel="noopener noreferrer" aria-label={work.site.aria}><span>{work.site.label}</span><ExternalLink size={16} aria-hidden="true" /></a>}
+                {work.source?.href && <a class="btn btn-light" href={work.source.href} target="_blank" rel="noopener noreferrer" aria-label={work.source.aria}><span>{work.source.label}</span><ExternalLink size={16} aria-hidden="true" /></a>}
               </div>
             </div>
           </li>

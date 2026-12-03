@@ -9,13 +9,13 @@ export const projectWebsites: Record<ProjectSlug, string | null> = {
   'portfolio': null,
 };
 
-/* Public source code, linked when a project has no website to visit. */
+/* Public source code repositories on GitHub. */
 export const projectSources: Record<ProjectSlug, string | null> = {
-  'learning-deck': null,
+  'learning-deck': 'https://github.com/genin753/learning-deck',
   'tsuzutore': 'https://github.com/genin753/tsuzutore-android',
-  'discussion-ai': null,
+  'discussion-ai': 'https://github.com/genin753/mind-canvas',
   'allergy-ux': null,
-  'portfolio': null,
+  'portfolio': 'https://github.com/genin753/sota-hirose-portfolio',
 };
 
 /* The second case-study section is titled 自分の担当 / My role, which fits team work; a solo project can name it differently. */
