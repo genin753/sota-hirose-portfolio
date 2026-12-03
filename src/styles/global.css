@@ -227,7 +227,7 @@ html[data-tone='ink'] .desktop-nav .nav-cv:hover { color: var(--ink); }
 .work-item:nth-child(even) .work-cover-link:hover .work-block { transform: translate(-6px, 6px); }
 .work-body { min-width: 0; }
 .work-type { display: flex; align-items: baseline; gap: 14px; color: var(--muted-on-ink); font-family: var(--font-display); font-size: 13px; font-weight: 500; line-height: 1.6; letter-spacing: .1em; }
-.work-type span { color: var(--accent, var(--brand)); font-size: 15px; font-weight: 700; letter-spacing: .04em; }
+.work-type span { flex-shrink: 0; white-space: nowrap; color: var(--accent, var(--brand)); font-size: 15px; font-weight: 700; letter-spacing: .04em; }
 .work-title { margin-top: 14px; font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 38px); font-weight: 700; line-height: 1.4; letter-spacing: 0; }
 .work-desc { margin-top: 14px; color: var(--muted-on-ink); font-size: 16px; }
 .work-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
