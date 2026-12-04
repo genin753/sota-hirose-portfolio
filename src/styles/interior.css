@@ -63,6 +63,8 @@
 .cv-heading > p:not(.eyebrow) { margin-bottom: 8px; }
 .cv-heading > p[lang='ja'] { font-size: 20px; font-weight: 900; letter-spacing: .1em; }
 .cv-heading > a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; overflow-wrap: anywhere; }
+.cv-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 4px; }
+.cv-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; overflow-wrap: anywhere; }
 .cv-document section + section { margin-top: 40px; }
 .cv-document h2 { padding-bottom: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--line); font-size: 20px; font-weight: 900; }
 .cv-document h3 { font-size: 18px; }
@@ -136,7 +138,7 @@
   .cv-heading { padding-bottom: 12px; margin-bottom: 20px; }
   .cv-heading h1 { font-size: 30pt; }
   .cv-heading > p:not(.eyebrow) { margin-bottom: 6px; }
-  .cv-heading > a { min-height: 0; }
+  .cv-heading > a, .cv-links a { min-height: 0; }
   .cv-document h2 { font-size: 14pt; margin-bottom: 10px; padding-bottom: 4px; }
   .cv-document h3 { font-size: 11pt; }
   .cv-document section + section { margin-top: 18px; }
